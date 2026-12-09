@@ -1,0 +1,13 @@
+\chapter{Giải tích Số trên Trường Số phức và Độ Ổn định Ma trận (TV3)}
+
+\section{Phân tích LU Phức Chọn Phần tử Trụ Từng phần}
+Để xử lý các phần tử đường chéo bằng $0$ trong khối $D$ và kiểm soát hệ số tăng trưởng sai số làm tròn, thuật toán khử Gauss phức tự cài đặt lựa chọn hàng trụ $p \ge k$ tại mỗi bước $k$ theo mô-đun phức cực đại \cite{golub2013matrix}:
+\begin{equation}
+    |u_{pk}| = \max_{k \le i \le N-1} |u_{ik}| \implies P M(j\omega) = L U, \quad |l_{ik}| \le 1.
+\end{equation}
+
+\section{Cân bằng Tỷ lệ Lặp Ruiz (Iterative Ruiz Equilibration)}
+Khi mạng điện chứa đồng thời điện trở dây dẫn rất nhỏ ($10^{-4}\ \Omega$) và trở kháng rò lớn ($10^{7}\ \Omega$), số điều kiện $\kappa_2(M)$ có thể vượt $10^{11}$. Thuật toán lặp Ruiz \cite{ruiz2001scaling} chuẩn hóa đồng thời chuẩn $\ell_\infty$ của hàng và cột thông qua biến đổi tương đương $\widetilde{M} = D_r M D_c$, $\widetilde{\mathbf{b}} = D_r \mathbf{b}$, $\mathbf{x} = D_c \widetilde{\mathbf{x}}$, giúp giảm $\kappa_2(M)$ trên thực nghiệm từ $1.01 \times 10^{11}$ xuống còn $4.04$ (cải thiện $2.50 \times 10^{10}$ lần).
+
+\section{Bộ giải Thưa SuperLU -- COLAMD và Độ phức tạp Mở rộng}
+Với mạng lưới điện kích thước lớn có số phần tử khác không $\operatorname{nnz}(M) = O(n)$, việc lưu trữ ma trận dưới dạng nén cột \texttt{csc\_matrix} kết hợp chiến lược hoán vị cột giảm điền đầy \texttt{COLAMD} trong SuperLU hạ bậc độ phức tạp từ $O(n^3)$ của khử Gauss đặc xuống quy luật thực nghiệm $T(n) \approx c \cdot n^{\alpha}$ với $\alpha \approx 0.73$ trên dải $n \in [20, 400]$ nút.

@@ -1,0 +1,70 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=2.8cm,right=2.4cm,top=2.5cm,bottom=2.5cm}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Mo phong Phan bo Dien ap va Dong dien trong Mang luoi Dien Xoay chieu}
+}
+
+\newtheorem{theorem}{Định lý}[chapter]
+\newtheorem{proposition}{Mệnh đề}[chapter]
+\newtheorem{definition}{Định nghĩa}[chapter]
+
+\begin{document}
+
+% -------------------- TRANG BÌA --------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.0cm}
+    {\large \textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}}\\[0.2cm]
+    {\large \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}}\\[2.2cm]
+
+    {\Large \textbf{BÁO CÁO BÀI TẬP LỚN HỌC PHẦN PHƯƠNG PHÁP TÍNH (INT3102)}}\\[1.4cm]
+
+    {\LARGE \textbf{MÔ PHỎNG PHÂN BỐ ĐIỆN ÁP VÀ DÒNG ĐIỆN TRONG MẠNG LƯỚI ĐIỆN XOAY CHIỀU BẰNG PHƯƠNG PHÁP THẾ NÚT CẢI TIẾN PHỨC (COMPLEX MNA)}}\\[2.0cm]
+
+    \begin{tabular}{rl}
+        \textbf{Nhóm thực hiện:} & Nhóm N09 (TV1 -- TV5) \\
+        \textbf{Mã lớp học phần:} & 2626I\_INT3102\_1 \\
+        \textbf{Gói phần mềm:} & \texttt{ac-circuit-network-analysis v0.1.0} \\
+    \end{tabular}
+
+    \vfill
+    {\large Hà Nội, Năm 2026}
+\end{titlepage}
+
+% -------------------- TÓM TẮT --------------------
+\begin{abstract}
+Báo cáo này trình bày cơ sở lý thuyết toán học ứng dụng, kiến trúc giải tích số và kết quả kiểm định thực nghiệm cho bài toán phân tích xác lập điều hòa mạng lưới điện xoay chiều tuyến tính tổng quát. Bằng cách kết hợp lý thuyết đồ thị đại số (ma trận liên thuộc rút gọn $A$ và tính trực giao không gian con Kirchhoff $\mathcal{R}(A^T) \perp \mathcal{N}(A)$), phép biến đổi Phasor sang trường số phức $\mathbb{C}$ và kỹ thuật đóng dấu Thế nút Cải tiến Phức (Complex Modified Nodal Analysis -- MNA), bài toán vật lý được quy về hệ đại số tuyến tính điểm yên ngựa phức $M(j\omega)\mathbf{x}(j\omega) = \mathbf{b}(j\omega)$ đối xứng phức ($M^T = M$) nhưng phi-Hermitian ($M^H \neq M$). Hệ thống tích hợp bộ giải LU phức chọn trụ từng phần tự cài đặt, bộ giải ma trận thưa SuperLU kèm hoán vị cột COLAMD, tiền xử lý cân bằng tỷ lệ lặp Ruiz (giảm số điều kiện hơn $10^{10}$ lần), cổng khóa bảo toàn công suất phức Tellegen ($|\sum \dot{S}_k| < 10^{-10}\text{ VA}$) và đối chứng độc lập với chuẩn công nghiệp LTspice.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% -------------------- NỘI DUNG 5 CHƯƠNG --------------------
+\input{chapters/01_graph_topology}
+\input{chapters/02_complex_mna}
+\input{chapters/03_numerical_solver}
+\input{chapters/04_power_frequency}
+\input{chapters/05_verification}
+
+% -------------------- TÀI LIỆU THAM KHẢO --------------------
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

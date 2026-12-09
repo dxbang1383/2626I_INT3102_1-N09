@@ -1,0 +1,164 @@
+{
+  "name": "04_grid_50hz_distribution",
+  "description": "Lưới điện phân phối hạ thế 50 Hz khép vòng 6 thanh cái (BUS0..BUS5) khảo sát sụt áp và tổn thất",
+  "default_frequency_hz": 50.0,
+  "reference_node": "GND",
+  "components": [
+    {
+      "id": "V_sub",
+      "type": "VAC",
+      "n_pos": "BUS0",
+      "n_neg": "GND",
+      "magnitude": 220.0,
+      "phase_deg": 0.0
+    },
+    {
+      "id": "R_L01",
+      "type": "R",
+      "n_pos": "BUS0",
+      "n_neg": "M01",
+      "value": 0.16
+    },
+    {
+      "id": "L_L01",
+      "type": "L",
+      "n_pos": "M01",
+      "n_neg": "BUS1",
+      "value": 0.5e-3
+    },
+    {
+      "id": "R_L12",
+      "type": "R",
+      "n_pos": "BUS1",
+      "n_neg": "M12",
+      "value": 0.28
+    },
+    {
+      "id": "L_L12",
+      "type": "L",
+      "n_pos": "M12",
+      "n_neg": "BUS2",
+      "value": 0.8e-3
+    },
+    {
+      "id": "R_L23",
+      "type": "R",
+      "n_pos": "BUS2",
+      "n_neg": "M23",
+      "value": 0.38
+    },
+    {
+      "id": "L_L23",
+      "type": "L",
+      "n_pos": "M23",
+      "n_neg": "BUS3",
+      "value": 1.0e-3
+    },
+    {
+      "id": "R_L14",
+      "type": "R",
+      "n_pos": "BUS1",
+      "n_neg": "M14",
+      "value": 0.24
+    },
+    {
+      "id": "L_L14",
+      "type": "L",
+      "n_pos": "M14",
+      "n_neg": "BUS4",
+      "value": 0.7e-3
+    },
+    {
+      "id": "R_L45",
+      "type": "R",
+      "n_pos": "BUS4",
+      "n_neg": "M45",
+      "value": 0.34
+    },
+    {
+      "id": "L_L45",
+      "type": "L",
+      "n_pos": "M45",
+      "n_neg": "BUS5",
+      "value": 0.9e-3
+    },
+    {
+      "id": "R_L35",
+      "type": "R",
+      "n_pos": "BUS3",
+      "n_neg": "M35",
+      "value": 0.45
+    },
+    {
+      "id": "L_L35",
+      "type": "L",
+      "n_pos": "M35",
+      "n_neg": "BUS5",
+      "value": 1.2e-3
+    },
+    {
+      "id": "R_load2",
+      "type": "R",
+      "n_pos": "BUS2",
+      "n_neg": "GND",
+      "value": 30.0
+    },
+    {
+      "id": "L_load2",
+      "type": "L",
+      "n_pos": "BUS2",
+      "n_neg": "GND",
+      "value": 0.10
+    },
+    {
+      "id": "R_load3",
+      "type": "R",
+      "n_pos": "BUS3",
+      "n_neg": "GND",
+      "value": 22.0
+    },
+    {
+      "id": "L_load3",
+      "type": "L",
+      "n_pos": "BUS3",
+      "n_neg": "GND",
+      "value": 0.065
+    },
+    {
+      "id": "R_load4",
+      "type": "R",
+      "n_pos": "BUS4",
+      "n_neg": "GND",
+      "value": 35.0
+    },
+    {
+      "id": "L_load4",
+      "type": "L",
+      "n_pos": "BUS4",
+      "n_neg": "GND",
+      "value": 0.12
+    },
+    {
+      "id": "R_load5",
+      "type": "R",
+      "n_pos": "BUS5",
+      "n_neg": "GND",
+      "value": 26.0
+    },
+    {
+      "id": "L_load5",
+      "type": "L",
+      "n_pos": "BUS5",
+      "n_neg": "GND",
+      "value": 0.08
+    }
+  ],
+  "sweep_config": {
+    "f_start_hz": 40.0,
+    "f_stop_hz": 60.0,
+    "points": 100,
+    "scale": "linear",
+    "input_node": "BUS0",
+    "output_node": "BUS3"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "solver_mode": "sparse",
+  "use_scaling": false,
+  "num_benchmarks": 4,
+  "benchmarks": [
+    {
+      "name": "01_rlc_4node",
+      "file": "01_rlc_4node.json",
+      "num_nodes": 4,
+      "num_branches": 5,
+      "frequency_hz": 50.0,
+      "condition_number": 18.759375178129275,
+      "solve_time_ms": 3.3155999990412965,
+      "relative_residual": 1.141885424497291e-17,
+      "tellegen_abs_error": 5.084229945850415e-13,
+      "tellegen_passed": true,
+      "filter_type": "lowpass",
+      "status": "ĐẠT",
+      "output_subdir": "outputs\\final_demo\\01_rlc_4node"
+    },
+    {
+      "name": "02_maxwell_bridge",
+      "file": "02_maxwell_bridge.json",
+      "num_nodes": 5,
+      "num_branches": 8,
+      "frequency_hz": 1000.0,
+      "condition_number": 162.8227166995435,
+      "solve_time_ms": 0.3778999962378293,
+      "relative_residual": 1.7354094370394184e-18,
+      "tellegen_abs_error": 1.205323648778133e-16,
+      "tellegen_passed": true,
+      "filter_type": "lowpass",
+      "status": "ĐẠT",
+      "output_subdir": "outputs\\final_demo\\02_maxwell_bridge"
+    },
+    {
+      "name": "03_rlc_ladder_filter",
+      "file": "03_rlc_ladder_filter.json",
+      "num_nodes": 15,
+      "num_branches": 21,
+      "frequency_hz": 1000.0,
+      "condition_number": 2305.719924562792,
+      "solve_time_ms": 0.3169999981764704,
+      "relative_residual": 6.338467840772397e-16,
+      "tellegen_abs_error": 9.566470403884774e-14,
+      "tellegen_passed": true,
+      "filter_type": "bandpass",
+      "status": "ĐẠT",
+      "output_subdir": "outputs\\final_demo\\03_rlc_ladder_filter"
+    },
+    {
+      "name": "04_grid_50hz_distribution",
+      "file": "04_grid_50hz_distribution.json",
+      "num_nodes": 13,
+      "num_branches": 21,
+      "frequency_hz": 50.0,
+      "condition_number": 91.96002954765662,
+      "solve_time_ms": 0.21800000104121864,
+      "relative_residual": 2.690608713542151e-15,
+      "tellegen_abs_error": 6.918327484423704e-11,
+      "tellegen_passed": true,
+      "filter_type": "allpass_or_flat",
+      "status": "ĐẠT",
+      "output_subdir": "outputs\\final_demo\\04_grid_50hz_distribution"
+    }
+  ],
+  "reactive_compensation_bus3": {
+    "target_bus": "BUS3",
+    "line_monitored": "R_L23",
+    "capacitor_design": {
+      "needed": true,
+      "pf_initial": 0.680304047008971,
+      "pf_target": 0.95,
+      "q_initial_var": 1906.96618411204,
+      "q_target_var": 581.7846291445984,
+      "q_comp_var": 1325.1815549674418,
+      "c_comp_f": 0.0001083226531060873,
+      "c_comp_uf": 108.3226531060873
+    },
+    "v_load_improvement_v": 3.1276207406588696,
+    "current_reduction_pct": 20.96954026073202,
+    "loss_reduction_pct": 37.541864333999406,
+    "before": {
+      "v_load_rms": 197.33454133837935,
+      "i_line_rms": 11.39999827768251,
+      "p_line_loss_w": 49.384785077842395,
+      "p_load_w": 1770.041872964934,
+      "q_load_var": 1906.96618411204,
+      "pf_load": 0.680304047008971,
+      "tellegen": {
+        "passed": true,
+        "abs_error": 6.918327484423704e-11,
+        "rel_error": 3.142468441004606e-15,
+        "active_balance_error": 5.729816621169448e-11,
+        "reactive_sum_var": -3.774403012357652e-11,
+        "total_complex_sum": {
+          "real": -5.7980287238024175e-11,
+          "imag": -3.774403012357652e-11,
+          "mag": 6.918327484423704e-11,
+          "phase_deg": -146.93666167370918
+        }
+      }
+    },
+    "after": {
+      "v_load_rms": 200.46216207903822,
+      "i_line_rms": 9.00947104912112,
+      "p_line_loss_w": 30.844816062281616,
+      "p_load_w": 1826.5944738819362,
+      "q_load_var": 600.3725701725405,
+      "pf_load": 0.95,
+      "tellegen": {
+        "passed": true,
+        "abs_error": 8.815356863001059e-11,
+        "rel_error": 3.914101364766602e-15,
+        "active_balance_error": 6.093614501878619e-11,
+        "reactive_sum_var": 6.434675015043467e-11,
+        "total_complex_sum": {
+          "real": -6.02540239924565e-11,
+          "imag": 6.434675015043467e-11,
+          "mag": 8.815356863001059e-11,
+          "phase_deg": 133.11869822929577
+        }
+      }
+    }
+  },
+  "scaling_complexity": {
+    "node_counts": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "sparse_times_ms": [
+      0.24895000024116598,
+      0.25290000121458434,
+      0.3015999973285943,
+      0.32235000253422186
+    ],
+    "dense_custom_times_ms": [
+      0.7447999996657018,
+      6.705099996906938,
+      14.035650001460453,
+      null
+    ],
+    "sparse_exponent_alpha": 0.12249461965748042,
+    "nnz_counts": [
+      57,
+      147,
+      297,
+      597
+    ]
+  },
+  "master_summary_md": "outputs\\final_demo\\master_summary.md"
+}

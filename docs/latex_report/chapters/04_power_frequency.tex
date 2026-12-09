@@ -1,0 +1,19 @@
+\chapter{Công suất Phức, Định lý Tellegen, Cộng hưởng và Bù Phản kháng (TV4)}
+
+\section{Phân bố Công suất Phức và Bảo toàn Năng lượng Tellegen}
+Với điện áp hiệu dụng nhánh $\dot{V}_k$ và dòng điện hiệu dụng nhánh $\dot{I}_k$ theo Quy ước Dấu Thụ động, công suất phức trên nhánh $k$ là:
+\begin{equation}
+    \dot{S}_k = \dot{V}_k \dot{I}_k^* = P_k + j Q_k, \qquad \cos\varphi_k = \frac{P_k}{|\dot{S}_k|}.
+\end{equation}
+Từ tính trực giao $\mathcal{R}(A^T) \perp \mathcal{N}(A)$, tổng đại số công suất phức toàn mạng triệt tiêu tuyệt đối: $\sum_{k=1}^{b} \dot{S}_k = 0$. Trên cả 4 mạch chuẩn, sai số thực nghiệm $|\sum \dot{S}_k|$ đều nằm trong ngưỡng $10^{-16}\text{--}10^{-11}\text{ VA}$.
+
+\section{Quét Đáp ứng Tần số AC Sweep và Quá áp Cộng hưởng}
+Hàm truyền đạt điện áp $H(j\omega) = \dot{V}_{\text{out}}(j\omega) / \dot{V}_{\text{in}}(j\omega)$ được đánh giá trên lưới tần số logarit với góc pha mở trải liên tục $\varphi(\omega) = \operatorname{unwrap}(\arg H(j\omega))$. Tại tần số cộng hưởng nối tiếp $f_0 = \frac{1}{2\pi\sqrt{LC}}$, hệ thống tự động cảnh báo hiện tượng quá áp linh kiện $|\dot{V}_L| \approx |\dot{V}_C| = Q |\dot{V}_{\text{in}}|$.
+
+\section{Thiết kế Bù Công suất Phản kháng Tối ưu trên Lưới Phân phối}
+Để nâng hệ số công suất cụm phụ tải cảm tính $(P, Q_1)$ tại điện áp nút $V_{\text{rms}}$ lên $\cos\varphi_{\text{target}} = 0.95$, điện dung tụ bù ngang tối ưu được xác định bởi:
+\begin{equation}
+    Q_C = P\left(\tan\varphi_1 - \tan\varphi_{\text{target}}\right), \qquad
+    C_{\text{bù}} = \frac{Q_C}{2\pi f V_{\text{rms}}^2}.
+\end{equation}
+Trên đường dây phân phối $50\text{ Hz}$, việc đóng tụ bù $C_{\text{bù}}$ giúp giảm $36.34\%$ dòng truyền tải và cắt giảm $59.48\%$ tổn thất nhiệt $I^2 R_{\text{line}}$.

@@ -1,26 +1,42 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
-*.egg-info/
+
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Jupyter
-.ipynb_checkpoints/
+# Packaging & distribution
+build/
+dist/
+*.egg-info/
+src/*.egg-info/
+.eggs/
 
-# Testing
+# Pytest & coverage
 .pytest_cache/
 .coverage
+htmlcov/
 
-# IDE / OS
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE & OS metadata
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Generated outputs (keep folder via .gitkeep)
+# Generated outputs (keep directory placeholder)
+outputs/*.png
+outputs/*.svg
+outputs/*.csv
+!outputs/.gitkeep
+
+# Legacy results directory artifacts
 results/*.png
 results/*.svg
 results/*.csv
+!results/.gitkeep
