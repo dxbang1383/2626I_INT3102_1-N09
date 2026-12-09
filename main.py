@@ -11,13 +11,17 @@ from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional
 
+REPO_ROOT = Path(__file__).resolve().parent
+_SRC_DIR = str(REPO_ROOT / "src")
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
+
 from ac_analyzer.analysis import TellegenViolationError
 from ac_analyzer.mna import phasor_to_polar
 from ac_analyzer.pipeline import run_all_benchmarks, run_full_simulation
 from ac_analyzer.solver import SingularMatrixError
 from ac_analyzer.topology import TopologyError
 
-REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_CIRCUIT_PATH = REPO_ROOT / "benchmarks" / "01_rlc_4node.json"
 DEFAULT_BENCHMARKS_DIR = REPO_ROOT / "benchmarks"
 

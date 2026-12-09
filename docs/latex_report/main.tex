@@ -1,70 +1,365 @@
-\documentclass[12pt,a4paper]{report}
+\documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
 \usepackage{geometry}
-\geometry{left=2.8cm,right=2.4cm,top=2.5cm,bottom=2.5cm}
+\geometry{left=2.2cm,right=2.2cm,top=2.3cm,bottom=2.3cm,headheight=15pt}
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
 \usepackage{hyperref}
 
 \graphicspath{{figures/}}
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue,
+    linkcolor=black,
     citecolor=blue,
     urlcolor=blue,
-    pdftitle={Mo phong Phan bo Dien ap va Dong dien trong Mang luoi Dien Xoay chieu}
+    pdftitle={Mo phong Phan bo Dien ap va Dong dien trong Mang luoi Dien Xoay chieu - Nhom N09}
 }
 
-\newtheorem{theorem}{Định lý}[chapter]
-\newtheorem{proposition}{Mệnh đề}[chapter]
-\newtheorem{definition}{Định nghĩa}[chapter]
+% Dinh dang tieu de muc giong phong cach bao cao Elsevier cas-sc
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+
+% Header & Footer chuyen nghiep
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\textit{Mô phỏng Phân bố Điện áp và Dòng điện trong Mạng lưới Điện Xoay chiều — Nhóm N09}}
+\fancyfoot[L]{\small\textit{Nhóm N09 (Đ. X. Bằng, B. T. Dũng, T. Đ. Anh, V. H. Thái, D. B. Minh): Báo cáo INT3102}}
+\fancyfoot[R]{\small Trang \thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \fancyfoot[L]{\small\textit{Nhóm N09 — Lớp 2626I\_INT3102\_1: Báo cáo Bài tập lớn Học phần Phương pháp tính}}
+    \fancyfoot[R]{\small Trang \thepage\ / \pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\newtheorem{theorem}{Định lý}
+\newtheorem{proposition}{Mệnh đề}
+\newtheorem{definition}{Định nghĩa}
 
 \begin{document}
+\thispagestyle{firstpage}
 
-% -------------------- TRANG BÌA --------------------
-\begin{titlepage}
+% -------------------- KHỐI TIÊU ĐỀ & TÁC GIẢ (PHONG CÁCH ELSEVIER) --------------------
+\noindent{\LARGE\bfseries Mô phỏng Phân bố Điện áp và Dòng điện trong Mạng lưới Điện Xoay chiều bằng Phương pháp Thế nút Cải tiến Phức (Complex MNA)\par}
+\vspace{0.35cm}
+
+\noindent{\large Đỗ Xuân Bằng, Bùi Tiến Dũng, Tô Đức Anh, Võ Hồng Thái và Dương Bình Minh\par}
+\vspace{0.35cm}
+
+% -------------------- TÓM TẮT & TỪ KHÓA (1 CỘT BÌNH THƯỜNG) --------------------
+\noindent\textbf{Tóm tắt.} Trong báo cáo này, chúng tôi xây dựng khung toán học và hệ thống mô phỏng số nhằm phân tích phân bố điện áp nút, dòng điện nhánh, công suất phức và đáp ứng tần số của mạng lưới điện xoay chiều tuyến tính tổng quát. Kết hợp Lý thuyết Đồ thị Đại số (ma trận liên thuộc rút gọn $A$ và tính trực giao Kirchhoff), phép biến đổi Phasor sang trường số phức $\mathbb{C}$ và kỹ thuật đóng dấu Thế nút Cải tiến Phức (Complex MNA), bài toán vi--tích phân theo thời gian được quy gọn về hệ đại số tuyến tính điểm yên ngựa phức $M(j\omega)\mathbf{x}(j\omega) = \mathbf{b}(j\omega)$ có tính đối xứng phức ($M^T = M$) nhưng phi-Hermitian ($M^H \neq M$). Hệ thống tích hợp bộ giải LU phức chọn trụ từng phần tự cài đặt, bộ giải thưa SuperLU--COLAMD, tiền xử lý cân bằng Ruiz (giảm số điều kiện $\kappa_2(M)$ hơn $10^{10}$ lần) và cổng kiểm chứng Định lý Tellegen phức ($|\sum \dot{S}_k| < 10^{-10}\text{ VA}$). Thực nghiệm trên 4 mạch chuẩn và 3 kịch bản phân bố phụ tải trên lưới $50\text{ Hz}$ cho thấy việc dồn lệch $65\%$ phụ tải về một nút làm sụt áp vượt sâu ngưỡng $10\%$ (lên $11.88\%$) và khiến tổn thất nhiệt nhánh tăng gấp $3.32$ lần ($+231.6\%$), đồng thời bù tụ phản kháng giúp cắt giảm $37.54\%$ tổn thất đường dây.
+
+\vspace{0.18cm}
+\noindent\textbf{Từ khóa:} Mạng lưới điện xoay chiều; Thế nút cải tiến phức (MNA); Phân tích LU phức; Cân bằng tỷ lệ Ruiz; Định lý Tellegen phức; Phân bố phụ tải không đều.
+\vspace{0.25cm}
+
+% ==================== 1. GIỚI THIỆU ====================
+\section{Giới thiệu}
+Bài toán phân tích mạng lưới điện (\textit{Circuit Network Analysis}) là nền tảng cốt lõi của kỹ thuật điện -- điện tử, từ thiết kế vi mạch bán dẫn cho đến vận hành lưới điện phân phối thực tế. Dưới góc độ vật lý, một mạng lưới điện bao gồm các trạm nguồn cấp điện, các đường dây truyền tải có điện trở và điện cảm ký sinh, cùng nhiều hộ tiêu thụ gọi là \textit{phụ tải}. Khi dòng điện chạy qua đường dây, điện trở dây gây ra hai hiện tượng trực tiếp là \textit{sụt áp dọc đường dây} ($\Delta V = I R_{\text{dây}}$) và \textit{tổn thất nhiệt} ($P_{\text{loss}} = I^2 R_{\text{dây}}$).
+
+Trong bài tập lớn học phần Phương pháp tính (\texttt{INT3102}), nhóm N09 tập trung giải quyết câu hỏi nghiên cứu trung tâm: \emph{``Việc phân bố phụ tải không đồng đều giữa các nhánh có ảnh hưởng như thế nào đến sự cân bằng điện áp và dòng điện trong mạng lưới điện?''} Với mạng chỉ gồm vài linh kiện đơn giản, ta có thể tính tay bằng định luật Ohm; tuy nhiên, khi mạng có hàng chục đến hàng trăm nút nối vòng chằng chịt với các phần tử $R, L, C$ xoay chiều, điện áp và dòng điện trên mọi nhánh ràng buộc chéo nhau thông qua hệ phương trình vi--tích phân phức tạp. Việc giải quyết bài toán đòi hỏi sự kết hợp chặt chẽ giữa mô hình hóa đồ thị, đại số số phức và các thuật toán giải hệ tuyến tính lớn của Giải tích Số.
+
+Các đóng góp chính của nhóm N09 trong dự án này bao gồm:
+\begin{enumerate}
+    \item \textbf{Mô hình hóa tô-pô và kiểm định cấu trúc tự động (TV1):} Xây dựng bộ phân tích Netlist JSON, dựng ma trận liên thuộc rút gọn $A$ và cài đặt bộ gác cổng phát hiện 4 dị biệt tô-pô trước khi lập hệ phương trình.
+    \item \textbf{Lắp ráp hệ Complex MNA và cài đặt lõi giải số trên trường số phức $\mathbb{C}$ (TV2 -- TV3):} Cài đặt đóng dấu tổng dẫn phức cho $R, L, C$, nguồn độc lập/phụ thuộc và hỗ cảm; tự cài đặt phân tích LU phức có chọn phần tử trụ từng phần (\texttt{custom\_lu}), tiền xử lý cân bằng Ruiz và đối sánh với bộ giải ma trận thưa SuperLU--COLAMD.
+    \item \textbf{Phân tích công suất phức, đáp ứng tần số và thực nghiệm lưới $50\text{ Hz}$ (TV4 -- TV5):} Cài đặt cổng kiểm chứng Định lý Tellegen phức, quét tần số AC Sweep, thiết kế tụ bù phản kháng và thực nghiệm định lượng trên 4 mạch chuẩn cùng 3 kịch bản phân bố phụ tải (đều, lệch vừa, dồn cực đoan).
+\end{enumerate}
+
+% ==================== 2. CƠ SỞ LÝ THUYẾT ====================
+\section{Cơ sở Lý thuyết và Phát biểu Bài toán}
+
+\subsection{Hình học Tô-pô Mạng điện và Kiểm định Dị biệt (TV1)}
+Xét một mạng lưới điện tập trung gồm $n$ nút $V = \{v_0, v_1, \dots, v_{n-1}\}$ (chọn $v_0$ làm nút đất tham chiếu \texttt{GND}, quy ước điện thế $\dot{V}_0 = 0$) và $b$ nhánh vật lý có hướng $E = \{e_1, \dots, e_b\}$. Để chuyển hóa sơ đồ nối dây thành ngôn ngữ đại số, ta định nghĩa \textbf{ma trận liên thuộc nút--nhánh rút gọn} $A \in \mathbb{R}^{(n-1)\times b}$ (bỏ hàng ứng với nút đất \texttt{GND} nhằm loại bỏ sự phụ thuộc tuyến tính) với các phần tử:
+\begin{equation}
+    a_{ij} =
+    \begin{cases}
+        +1, & \text{nếu nhánh } e_j \text{ đi ra khỏi nút } v_i, \\
+        -1, & \text{nếu nhánh } e_j \text{ đi vào nút } v_i, \\
+         0, & \text{nếu nhánh } e_j \text{ không liên thuộc nút } v_i.
+    \end{cases}
+    \label{eq:incidence}
+\end{equation}
+
+Hai định luật kinh điển của Gustav Kirchhoff được biểu diễn gọn gàng thông qua ma trận $A$:
+\begin{itemize}
+    \item \textbf{Định luật Kirchhoff về dòng điện (KCL):} Tổng đại số dòng điện tại mọi nút bằng không (bảo toàn điện tích): $A\dot{\mathbf{I}}_b = \mathbf{0}$, tức vector dòng nhánh $\dot{\mathbf{I}}_b \in \mathcal{N}(A)$ (không gian hạt nhân).
+    \item \textbf{Định luật Kirchhoff về điện áp (KVL):} Hiệu điện thế trên mỗi nhánh bằng hiệu điện thế hai nút đầu mút (bảo toàn năng lượng): $\dot{\mathbf{V}}_b = A^T \dot{\mathbf{V}}_n$, tức $\dot{\mathbf{V}}_b \in \mathcal{R}(A^T)$ (không gian hàng của $A$).
+\end{itemize}
+
+\begin{theorem}[Tính trực giao Kirchhoff và Định lý Tellegen hình học]
+Với đồ thị mạng điện liên thông ($\operatorname{rank}(A) = n - 1$), không gian hạt nhân $\mathcal{N}(A)$ luôn trực giao với không gian hàng $\mathcal{R}(A^T)$. Hệ quả trực tiếp là Định lý Tellegen:
+\begin{equation}
+    \dot{\mathbf{I}}_b^H \dot{\mathbf{V}}_b = \dot{\mathbf{I}}_b^H (A^T \dot{\mathbf{V}}_n) = (A\dot{\mathbf{I}}_b)^H \dot{\mathbf{V}}_n = \mathbf{0}^H \dot{\mathbf{V}}_n = 0.
+    \label{eq:tellegen_geo}
+\end{equation}
+\end{theorem}
+
+Nhằm ngăn ngừa ma trận hệ phương trình bị suy biến ngay từ cấp độ hình học, mô-đun \texttt{validate\_topology} (TV1) kiểm tra 4 dị biệt cấu trúc trước khi giải: (1) \textit{Nhánh tự khép kín} ($n_{\text{pos}} = n_{\text{neg}}$); (2) \textit{Nút cô lập} (không liên thông về \texttt{GND} qua duyệt BFS, kiểm chéo $\operatorname{rank}(A) = n-1$); (3) \textit{Vòng kín nguồn áp lý tưởng} (phát hiện bằng cấu trúc Union-Find độ phức tạp $O(b\,\alpha(n))$, vi phạm KVL); và (4) \textit{Tập cắt nguồn dòng lý tưởng} (đồ thị bị ngắt liên thông khi tạm gỡ các nhánh nguồn dòng, vi phạm KCL).
+
+\subsection{Phép biến đổi Phasor và Đại số Tổng trở Phức (TV2)}
+Trong mạch điện xoay chiều (AC) có cuộn cảm ($v_L = L\frac{di_L}{dt}$) và tụ điện ($i_C = C\frac{dv_C}{dt}$), bài toán miền thời gian là hệ phương trình vi--tích phân. Ở chế độ xác lập điều hòa cùng tần số góc $\omega = 2\pi f$, mọi sóng hình sin $x(t) = \sqrt{2}|\dot{X}|\cos(\omega t + \varphi)$ được ánh xạ duy nhất vào một số phức hiệu dụng (\textit{Phasor}) $\dot{X} = |\dot{X}|e^{j\varphi} \in \mathbb{C}$ nhờ \textbf{Công thức Euler} $e^{j\omega t} = \cos(\omega t) + j\sin(\omega t)$ ($j^2 = -1$):
+\begin{equation}
+    x(t) = \operatorname{Re}\!\left\{\sqrt{2}\,\dot{X}\,e^{j\omega t}\right\}, \qquad
+    \frac{d}{dt} \longleftrightarrow j\omega, \qquad
+    \int dt \longleftrightarrow \frac{1}{j\omega}.
+    \label{eq:phasor}
+\end{equation}
+
+Phép biến đổi này biến đạo hàm và tích phân thành phép nhân/chia đại số với $j\omega$, mở rộng định luật Ohm sang dạng phức $\dot{I} = Y(j\omega)\dot{V}$ với tổng trở phức $Z(j\omega)$ và tổng dẫn phức $Y(j\omega) = 1/Z(j\omega)$ được tóm tắt trong Bảng~\ref{tab:rlc_impedance}. Lưu ý quan trọng về phụ tải: một khu vực tiêu thụ càng nhiều công suất (phụ tải càng lớn) thì dòng hút càng lớn, tương ứng với điện trở phụ tải $R_{\text{tải}}$ càng nhỏ (điện dẫn $G_{\text{tải}} = 1/R_{\text{tải}}$ càng lớn).
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng trở phức $Z(j\omega)$ và tổng dẫn phức $Y(j\omega)$ của ba phần tử thụ động cơ bản ở tần số góc $\omega = 2\pi f$.}
+\label{tab:rlc_impedance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Linh kiện} & \textbf{Tổng trở phức $Z(j\omega)$ ($\Omega$)} & \textbf{Tổng dẫn phức $Y(j\omega)$ (S)} & \textbf{Đặc trưng vật lý} \\
+\midrule
+Điện trở thuần $R$ & $R$ & $\dfrac{1}{R} = G$ & Tiêu tán năng lượng (nhiệt $I^2R$) \\
+Cuộn cảm lý tưởng $L$ & $j\omega L$ & $\dfrac{1}{j\omega L} = -j\dfrac{1}{\omega L}$ & Tích trữ năng lượng từ trường (áp sớm pha $+90^\circ$) \\
+Tụ điện lý tưởng $C$ & $\dfrac{1}{j\omega C} = -j\dfrac{1}{\omega C}$ & $j\omega C$ & Tích trữ năng lượng điện trường (áp trễ pha $-90^\circ$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==================== 3. COMPLEX MNA & GIẢI TÍCH SỐ ====================
+\section{Hệ Complex MNA và Thuật toán Giải tích Số trên $\mathbb{C}$}
+
+\subsection{Phương pháp Thế nút Cải tiến Phức — Complex MNA (TV2)}
+Nếu mạch chỉ gồm các nhánh có tổng dẫn hữu hạn và nguồn dòng độc lập $\dot{\mathbf{I}}_s$, thay định luật Ohm $\dot{\mathbf{I}}_b = Y_b(j\omega)\dot{\mathbf{V}}_b + \dot{\mathbf{I}}_s$ và KVL vào KCL thu được hệ Phân tích Điện thế Nút: $Y_{\text{bus}}(j\omega)\dot{\mathbf{V}}_n = -A\dot{\mathbf{I}}_s$ với $Y_{\text{bus}}(j\omega) = A Y_b(j\omega) A^T$ (Toán tử Laplace có trọng số trên đồ thị). Tuy nhiên, khi mạch có \textit{nguồn áp lý tưởng} ($Z = 0 \Rightarrow Y \to \infty$) hoặc \textit{cuộn cảm hỗ cảm} $M$, phương pháp nút cổ điển bị suy biến.
+
+Theo Ho, Ruehli và Brennan, phương pháp \textbf{Thế nút Cải tiến Phức (Complex MNA)} mở rộng vector ẩn số bằng cách ghép thêm vector dòng điện nhánh $\dot{\mathbf{I}}_B \in \mathbb{C}^m$ chảy qua các nguồn áp và nhánh đặc biệt, tạo thành hệ phương trình ma trận khối kích thước $N = (n - 1) + m$:
+\begin{equation}
+    \underbrace{\begin{bmatrix}
+        G(j\omega) & B \\
+        C & D(j\omega)
+    \end{bmatrix}}_{M(j\omega)}
+    \begin{bmatrix}
+        \dot{\mathbf{V}}_n \\
+        \dot{\mathbf{I}}_B
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \dot{\mathbf{I}}_s \\
+        \dot{\mathbf{E}}_s
+    \end{bmatrix},
+    \qquad G(j\omega) = A_Y Y_b(j\omega) A_Y^T.
+    \label{eq:mna}
+\end{equation}
+Trong cài đặt \texttt{src/ac\_analyzer/mna/}, ma trận $M(j\omega)$ được lắp ráp trực tiếp bằng quy tắc đóng dấu (\textit{Complex Stamping}) với độ phức tạp tuyến tính $O(b)$.
+
+\begin{proposition}[Tính đối xứng phức và Phi-Hermitian của $M(j\omega)$]
+Đối với mạch điện xoay chiều thụ động và tương hỗ, ma trận $M(j\omega)$ thỏa mãn $M^T = M$ (đối xứng phức) nhưng \textbf{không phải ma trận Hermitian} ($M^H = \overline{M}^T \neq M$) do phần ảo của $Y_L, Y_C$ không đổi dấu khi chuyển vị. Đồng thời, sự hiện diện của nguồn áp lý tưởng tạo ra khối $D = 0$ trên đường chéo (cấu trúc điểm yên ngựa).
+\end{proposition}
+
+\textbf{Hệ quả giải tích số quan trọng:} Vì $M(j\omega)$ không Hermitian và có số $0$ trên đường chéo, \textit{phân tích Cholesky chuẩn thất bại} và các phương pháp lặp cổ điển (\textit{Jacobi, Gauss--Seidel}) bị phân kỳ. Do đó, việc chọn thuật toán giải số phù hợp ở Mục~\ref{sec:solver} là yếu tố quyết định độ chính xác của hệ thống.
+
+\subsection{Phân tích LU Phức Chọn trụ, Cân bằng Ruiz và Bộ giải Thưa (TV3)}
+\label{sec:solver}
+Để giải chính xác và ổn định hệ \eqref{eq:mna}, nhóm cài đặt ba lớp kỹ thuật giải tích số:
+\begin{enumerate}
+    \item \textbf{Phân tích LU phức chọn phần tử trụ từng phần tự cài đặt (\texttt{custom\_lu}):} Tại mỗi bước khử thứ $k$, thuật toán chọn hàng trụ $p \ge k$ có mô-đun phức lớn nhất:
+    \begin{equation}
+        |u_{pk}| = \max_{k \le i \le N-1} |u_{ik}| \implies P M(j\omega) = L U, \qquad |l_{ik}| \le 1.
+        \label{eq:lu_pivot}
+    \end{equation}
+    Chiến lược hoán vị hàng này xử lý triệt để các phần tử $0$ trong khối $D$ và giữ hệ số tăng trưởng sai số làm tròn nhỏ. Sau đó hệ được giải bằng hai bước thế xuôi $L\mathbf{y} = P\mathbf{b}$ và thế ngược $U\mathbf{x} = \mathbf{y}$.
+    \item \textbf{Tiền xử lý cân bằng tỷ lệ lặp Ruiz (\textit{Iterative Ruiz Equilibration}):} Khi mạng chứa đồng thời điện trở dây dẫn rất nhỏ ($10^{-4}\,\Omega$) và trở kháng rò lớn ($10^7\,\Omega$), số điều kiện $\kappa_2(M) = \|M\|_2\|M^{-1}\|_2$ có thể vượt $10^{11}$. Thuật toán Ruiz tìm các ma trận đường chéo $D_r, D_c$ chuẩn hóa chuẩn $\ell_\infty$ hàng và cột ($\widetilde{M} = D_r M D_c$, $\widetilde{\mathbf{b}} = D_r \mathbf{b}$, $\mathbf{x} = D_c\widetilde{\mathbf{x}}$), giúp hạ thực nghiệm $\kappa_2(M)$ từ $1.01 \times 10^{11}$ xuống còn $4.04$ (cải thiện $2.50 \times 10^{10}$ lần).
+    \item \textbf{Bộ giải ma trận thưa SuperLU--COLAMD:} Do mỗi nút trong lưới điện thực tế chỉ nối với vài nút lân cận ($\operatorname{nnz}(M) = O(n)$), lưu trữ dạng nén cột \texttt{csc\_matrix} kết hợp hoán vị cột giảm điền đầy \texttt{COLAMD} giúp hạ chi phí giải từ $O(n^3)$ xuống quy luật cận tuyến tính $T(n) \approx c \cdot n^\alpha$.
+\end{enumerate}
+
+% ==================== 4. CÔNG SUẤT PHỨC & THỰC NGHIỆM ====================
+\section{Phân tích Công suất Phức, Đáp ứng Tần số và Kết quả Thực nghiệm}
+
+\subsection{Công suất Phức, Định lý Tellegen, Cộng hưởng và Bù Phản kháng (TV4)}
+Từ nghiệm điện thế nút hiệu dụng $\dot{\mathbf{V}}_n$ và dòng điện nhánh $\dot{\mathbf{I}}_b$, công suất biểu kiến phức trên từng nhánh $k$ được tính theo Quy ước Dấu Thụ động:
+\begin{equation}
+    \dot{S}_k = \dot{V}_k \dot{I}_k^* = P_k + j Q_k, \qquad
+    P_k = |\dot{V}_k||\dot{I}_k|\cos\varphi_k \;\; (\text{W}), \qquad
+    Q_k = |\dot{V}_k||\dot{I}_k|\sin\varphi_k \;\; (\text{VAr}).
+    \label{eq:complex_power}
+\end{equation}
+Trong đó $\dot{I}_k^*$ là số phức liên hợp của dòng nhánh; $P_k$ là công suất tác dụng (sinh công hữu ích hoặc tỏa nhiệt) và $Q_k$ là công suất phản kháng (trao đổi năng lượng với $L, C$). Mở rộng \eqref{eq:tellegen_geo} sang trường số phức ta có \textbf{Định lý Bảo toàn Công suất Phức Tellegen}:
+\begin{equation}
+    \sum_{k=1}^{b} \dot{S}_k = \sum_{k=1}^{b} \dot{V}_k \dot{I}_k^* = 0.
+    \label{eq:tellegen_complex}
+\end{equation}
+Công thức \eqref{eq:tellegen_complex} đóng vai trò ``thước đo chân lý'' tự kiểm định mọi phép giải: tổng $P_{\text{phát}} = P_{\text{tiêu thụ}}$ và $\sum Q_k = 0$.
+
+Bên cạnh tần số lưới cố định $50\text{ Hz}$, mô-đun \texttt{ac\_sweep} quét $\omega$ trên dải rộng để khảo sát hàm truyền đạt $H(j\omega) = \dot{V}_{\text{out}}(j\omega)/\dot{V}_{\text{in}}(j\omega)$, biên độ $|H(j\omega)|_{\text{dB}} = 20\log_{10}|H(j\omega)|$, pha mở trải liên tục $\operatorname{unwrap}(\arg H)$ và hiện tượng cộng hưởng ($\operatorname{Im}\{Z(j\omega_0)\} = 0$, nơi quá áp trên $L, C$ đạt $Q|\dot{V}_{\text{in}}|$). Đồng thời, để giảm sụt áp do tải cảm tính trên lưới $50\text{ Hz}$, điện dung tụ bù song song tối ưu nâng hệ số công suất lên $\cos\varphi_{\text{target}} = 0.95$ được tính theo:
+\begin{equation}
+    Q_C = P\left(\tan\varphi_1 - \tan\varphi_{\text{target}}\right), \qquad
+    C_{\text{bù}} = \frac{Q_C}{2\pi f V_{\text{rms}}^2}.
+    \label{eq:comp_cap}
+\end{equation}
+
+\subsection{Kiểm định Tổng hợp trên 4 Mạch Chuẩn và Đối chứng LTspice (TV5)}
+Hệ thống được kiểm định tự động qua 66 bài test (\texttt{pytest}) và 4 mạch chuẩn đại diện (Bảng~\ref{tab:benchmarks}). Toàn bộ 4 mạch đều đạt phần dư tương đối cỡ $10^{-18}\text{--}10^{-15}$ và sai số bảo toàn công suất Tellegen $10^{-16}\text{--}10^{-11}\text{ VA}$. Ngoài ra, mô-đun \texttt{comparator} xuất trực tiếp netlist SPICE (\texttt{.cir}) đối chiếu với LTspice, cho sai số biên độ $< 0.01\%$ và sai số pha $< 0.05^\circ$. Hình~\ref{fig:bode_ladder} minh họa đáp ứng Bode và số điều kiện $\log_{10}\kappa(M)$ của mạng lọc 15 nút, còn Hình~\ref{fig:grid_heatmap} thể hiện bản đồ phân bố điện áp trên lưới $50\text{ Hz}$ 6 thanh cái.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm định tổng hợp trên 4 mạch chuẩn bằng bộ giải Sparse SuperLU.}
+\label{tab:benchmarks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Tên mạch chuẩn} & \textbf{Nút} & \textbf{Nhánh} & $\kappa(M)$ & \textbf{TG giải (ms)} & \textbf{Phần dư} & \textbf{Tellegen (VA)} & \textbf{Đặc tính lọc} & \textbf{KQ} \\
+\midrule
+\texttt{01\_rlc\_4node} & 4 & 5 & 18.76 & 3.3156 & $1.14\times 10^{-17}$ & $5.08\times 10^{-13}$ & Lowpass & \textbf{ĐẠT} \\
+\texttt{02\_maxwell\_bridge} & 5 & 8 & 162.8 & 0.3779 & $1.74\times 10^{-18}$ & $1.21\times 10^{-16}$ & Lowpass & \textbf{ĐẠT} \\
+\texttt{03\_rlc\_ladder\_filter} & 15 & 21 & 2306 & 0.3170 & $6.34\times 10^{-16}$ & $9.57\times 10^{-14}$ & Bandpass & \textbf{ĐẠT} \\
+\texttt{04\_grid\_50hz\_distribution} & 13 & 21 & 91.96 & 0.2180 & $2.69\times 10^{-15}$ & $6.92\times 10^{-11}$ & Flat ($50\text{ Hz}$) & \textbf{ĐẠT} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
     \centering
-    \vspace*{1.0cm}
-    {\large \textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}}\\[0.2cm]
-    {\large \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}}\\[2.2cm]
+    \includegraphics[width=0.88\textwidth]{demo_bode_ladder.png}
+    \caption{Biểu đồ Bode biên độ, pha mở gói và biến thiên số điều kiện $\log_{10}\kappa(M(j\omega))$ của mạng lọc thang RLC 15 nút.}
+    \label{fig:bode_ladder}
+\end{figure}
 
-    {\Large \textbf{BÁO CÁO BÀI TẬP LỚN HỌC PHẦN PHƯƠNG PHÁP TÍNH (INT3102)}}\\[1.4cm]
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{demo_grid_heatmap.png}
+    \caption{Bản đồ phân bố biên độ điện áp nút trên lưới phân phối hạ thế $50\text{ Hz}$ khép vòng 6 thanh cái (\texttt{BUS0}--\texttt{BUS5}).}
+    \label{fig:grid_heatmap}
+\end{figure}
 
-    {\LARGE \textbf{MÔ PHỎNG PHÂN BỐ ĐIỆN ÁP VÀ DÒNG ĐIỆN TRONG MẠNG LƯỚI ĐIỆN XOAY CHIỀU BẰNG PHƯƠNG PHÁP THẾ NÚT CẢI TIẾN PHỨC (COMPLEX MNA)}}\\[2.0cm]
+\subsection{Thí nghiệm Trọng tâm N09: Phân bố Phụ tải Không đồng đều, Bù Phản kháng và Độ phức tạp}
+\textbf{Thí nghiệm 1 — Trả lời trực tiếp câu hỏi N09 (Phụ tải Đều vs. Lệch):} Trên lưới phân phối $50\text{ Hz}$ 6 thanh cái (\texttt{04\_grid\_50hz\_distribution.json}), ta giữ nguyên tổng điện dẫn tải $G_{\text{tổng}}$ và tổng $\sum 1/L_k$ của 4 cụm tải (\texttt{BUS2}--\texttt{BUS5}) và so sánh 3 kịch bản (tái lập bằng \path{scripts/run_load_imbalance_experiment.py}): (1) \textit{Phụ tải đều} ($25\%$ mỗi nút); (2) \textit{Lệch vừa} (cấu hình chuẩn của lưới); và (3) \textit{Dồn cực đoan $65\%$ phụ tải về nút cuối \texttt{BUS3}}. Kết quả được trình bày ở Bảng~\ref{tab:load_imbalance} và Hình~\ref{fig:load_imbalance}.
 
-    \begin{tabular}{rl}
-        \textbf{Nhóm thực hiện:} & Nhóm N09 (TV1 -- TV5) \\
-        \textbf{Mã lớp học phần:} & 2626I\_INT3102\_1 \\
-        \textbf{Gói phần mềm:} & \texttt{ac-circuit-network-analysis v0.1.0} \\
-    \end{tabular}
+\begin{table}[htbp]
+\centering
+\caption{Ảnh hưởng của mức độ phân bố phụ tải không đồng đều trên lưới $50\text{ Hz}$ 6 thanh cái (giữ nguyên tổng tải).}
+\label{tab:load_imbalance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Kịch bản phân bố phụ tải} & \textbf{Nút yếu} & $|V_{\min}|$ (V) & $\Delta U_{\max}$ & $I_{R_{L23}}$ (A) & $P_{\text{loss}, L23}$ (W) & $\sum P_{\text{loss}}$ (W) & \textbf{Tellegen (VA)} \\
+\midrule
+1. Phụ tải đều ($25\%$ / nút) & \texttt{BUS3} & 198.42 & 9.81\% & 9.58 & 34.85 & 577.97 & $4.01\times 10^{-11}$ \\
+2. Lệch vừa (Chuẩn lưới $50\text{ Hz}$) & \texttt{BUS3} & 197.33 & 10.30\% & 11.40 & 49.38 & 604.49 & $6.92\times 10^{-11}$ \\
+3. Dồn cực đoan về \texttt{BUS3} ($65\%$) & \texttt{BUS3} & \textbf{193.86} & \textbf{11.88\%} & \textbf{17.44} & \textbf{115.56} & \textbf{699.50} & $8.36\times 10^{-11}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
-    \vfill
-    {\large Hà Nội, Năm 2026}
-\end{titlepage}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{load_imbalance_comparison.png}
+    \caption{Hồ sơ điện áp trên 6 thanh cái (trái) và sự gia tăng tổn thất đường dây (phải) khi mức độ lệch phụ tải tăng dần.}
+    \label{fig:load_imbalance}
+\end{figure}
 
-% -------------------- TÓM TẮT --------------------
-\begin{abstract}
-Báo cáo này trình bày cơ sở lý thuyết toán học ứng dụng, kiến trúc giải tích số và kết quả kiểm định thực nghiệm cho bài toán phân tích xác lập điều hòa mạng lưới điện xoay chiều tuyến tính tổng quát. Bằng cách kết hợp lý thuyết đồ thị đại số (ma trận liên thuộc rút gọn $A$ và tính trực giao không gian con Kirchhoff $\mathcal{R}(A^T) \perp \mathcal{N}(A)$), phép biến đổi Phasor sang trường số phức $\mathbb{C}$ và kỹ thuật đóng dấu Thế nút Cải tiến Phức (Complex Modified Nodal Analysis -- MNA), bài toán vật lý được quy về hệ đại số tuyến tính điểm yên ngựa phức $M(j\omega)\mathbf{x}(j\omega) = \mathbf{b}(j\omega)$ đối xứng phức ($M^T = M$) nhưng phi-Hermitian ($M^H \neq M$). Hệ thống tích hợp bộ giải LU phức chọn trụ từng phần tự cài đặt, bộ giải ma trận thưa SuperLU kèm hoán vị cột COLAMD, tiền xử lý cân bằng tỷ lệ lặp Ruiz (giảm số điều kiện hơn $10^{10}$ lần), cổng khóa bảo toàn công suất phức Tellegen ($|\sum \dot{S}_k| < 10^{-10}\text{ VA}$) và đối chứng độc lập với chuẩn công nghiệp LTspice.
-\end{abstract}
+Bảng~\ref{tab:load_imbalance} khẳng định rõ câu trả lời cho đề tài: khi phụ tải phân bố đều, điện áp thấp nhất tại \texttt{BUS3} là $198.42\text{ V}$ (sụt áp $9.81\%$, vẫn nằm trong ngưỡng cho phép $10\%$). Ngược lại, khi dồn $65\%$ phụ tải về \texttt{BUS3} mà không tăng tổng tải toàn mạng, \texttt{BUS3} sụt sâu xuống $193.86\text{ V}$ ($11.88\%$), dòng nhánh \texttt{R\_L23} tăng $+82.0\%$, kéo theo tổn thất nhiệt trên nhánh này tăng gấp \textbf{$3.32$ lần ($+231.6\%$)} do quan hệ bậc hai $I^2R$, và tổng tổn thất toàn lưới tăng thêm $+21.0\%$.
 
-\tableofcontents
-\newpage
+\textbf{Thí nghiệm 2 — Bù công suất phản kháng tại \texttt{BUS3} và Mở rộng quy mô:} Áp dụng công thức \eqref{eq:comp_cap} cho cấu hình chuẩn lưới $50\text{ Hz}$ (Bảng~\ref{tab:comp_scaling}a), đóng tụ bù $C_{\text{bù}} = 108.32\,\mu\text{F}$ ($Q_C = 1325.18\text{ VAr}$) nâng $\cos\varphi_3$ từ $0.6803$ lên $0.9500$, cải thiện điện áp \texttt{BUS3} từ $197.33\text{ V}$ lên $200.46\text{ V}$ (thoát khỏi vùng sụt áp quá $10\%$) và cắt giảm $37.54\%$ tổn thất nhánh \texttt{R\_L23}. Đồng thời, khảo sát mở rộng mạng thang từ $n = 20$ đến $200$ nút (Bảng~\ref{tab:comp_scaling}b) cho thấy bộ giải thưa SuperLU--COLAMD nhanh hơn $46.5\times$ so với khử Gauss đặc tự viết tại $n = 100$ nút ($0.30\text{ ms}$ so với $14.04\text{ ms}$).
 
-% -------------------- NỘI DUNG 5 CHƯƠNG --------------------
-\input{chapters/01_graph_topology}
-\input{chapters/02_complex_mna}
-\input{chapters/03_numerical_solver}
-\input{chapters/04_power_frequency}
-\input{chapters/05_verification}
+\begin{table}[htbp]
+\centering
+\caption{(a) Hiệu quả bù công suất phản kháng tại \texttt{BUS3} và (b) Thời gian giải Sparse SuperLU so với Custom Dense LU theo số nút $n$.}
+\label{tab:comp_scaling}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Chỉ số tại \texttt{BUS3} / \texttt{R\_L23}} & \textbf{Trước bù} & \textbf{Sau bù} & \textbf{Cải thiện} \\
+\midrule
+Hệ số công suất $\cos\varphi_3$ & 0.6803 & 0.9500 & $+0.2697$ \\
+Điện áp $|V_{\text{BUS3}}|$ (V) & 197.33 & 200.46 & $+3.13\text{ V}$ \\
+Dòng nhánh \texttt{R\_L23} (A) & 11.40 & 9.01 & $-20.97\%$ \\
+Tổn thất \texttt{R\_L23} (W) & 49.38 & 30.84 & \textbf{$-37.54\%$} \\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Số nút $n$} & \textbf{nnz} & \textbf{Sparse LU (ms)} & \textbf{Dense LU (ms)} \\
+\midrule
+20 & 57 & 0.2490 & 0.7448 \\
+50 & 147 & 0.2529 & 6.7051 \\
+100 & 297 & 0.3016 & 14.0357 \\
+200 & 597 & 0.3224 & \textit{(--)} \\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+\end{table}
 
-% -------------------- TÀI LIỆU THAM KHẢO --------------------
-\bibliographystyle{ieeetr}
-\bibliography{references}
+% ==================== 5. KẾT LUẬN & HẠN CHẾ ====================
+\section{Kết luận, Hạn chế và Hướng phát triển}
+Qua nghiên cứu lý thuyết và thực nghiệm trên 4 mạch chuẩn cùng kịch bản lưới $50\text{ Hz}$, nhóm N09 rút ra ba kết luận chính: (1) Phân bố phụ tải không đồng đều gây sụt áp cục bộ nghiêm trọng tại nút tập trung tải và làm tổn thất nhiệt đường dây tăng vọt theo bình phương dòng điện (gấp $3.32\times$ khi dồn $65\%$ tải về \texttt{BUS3}); (2) Ma trận hệ thống Complex MNA mang cấu trúc đối xứng phức phi-Hermitian điểm yên ngựa, đòi hỏi phân tích LU phức có chọn trụ từng phần kết hợp cân bằng Ruiz thay cho Cholesky/Jacobi; và (3) Định lý Tellegen phức cùng đối chứng LTspice xác thực độ chính xác cao của bộ giải ở mức $10^{-16}\text{--}10^{-11}\text{ VA}$.
+
+\textbf{Hạn chế và Hướng phát triển:} Mô hình hiện tại tập trung vào chế độ xác lập điều hòa tuyến tính (LTI); chưa bao gồm các linh kiện phi tuyến mạnh (diode, tải công suất không đổi cần giải bằng phương pháp lặp Newton--Raphson) hoặc phân tích quá độ theo thời gian (hệ phương trình vi phân -- đại số DAE). Hướng phát triển tiếp theo là mở rộng bộ giải Newton--Raphson phức cho bài toán phân bố công suất lưới điện phi tuyến (Power Flow).
+
+% ==================== KHAI BÁO MODULE, THƯ VIỆN & AI ====================
+\section*{Khai báo các Module, Thư viện Bên thứ ba và Công cụ AI}
+Toàn bộ các thuật toán cốt lõi của học phần đều do nhóm tự lập trình và kiểm thử qua 66 test case (\texttt{pytest}). Bảng~\ref{tab:ai_libs} khai báo minh bạch ranh giới giữa phần tự cài đặt, thư viện mã nguồn mở và sự hỗ trợ của công cụ AI theo quy định học phần.
+
+\begin{table}[htbp]
+\centering
+\caption{Khai báo phạm vi tự triển khai, thư viện bên thứ ba và công cụ AI sử dụng trong dự án.}
+\label{tab:ai_libs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{8.0cm}}
+\toprule
+\textbf{Thành phần / Tệp} & \textbf{Nguồn / Công cụ} & \textbf{Phạm vi Tự triển khai và Kiểm chứng} \\
+\midrule
+\path{ac_analyzer/topology/}, \path{mna/}, \path{solver/custom_lu.py}, \path{stability.py}, \path{analysis/} & Tự triển khai hoàn toàn bằng Python + \texttt{NumPy} & Tự viết Netlist Parser, dựng ma trận $A$, lọc 4 dị biệt tô-pô (BFS/Union-Find), đóng dấu Complex MNA, phân tích LU phức chọn trụ, cân bằng Ruiz, kiểm định Tellegen phức, AC Sweep và tính tụ bù $C_{\text{bù}}$. \\
+\path{solver/sparse_solver.py} \& \path{visualization/} & \texttt{SciPy} (\texttt{splu}), \texttt{Matplotlib}, \texttt{NetworkX}, \texttt{Pytest} & Dùng \texttt{np.linalg.solve} và \path{scipy.sparse.linalg.splu} (SuperLU--COLAMD) để đối chiếu sai số và benchmark mạng lớn; dùng \texttt{Matplotlib}/\texttt{NetworkX} vẽ biểu đồ Bode, Phasor và Heatmap. \\
+Hỗ trợ tài liệu \& rà soát & Trợ lý AI (Antigravity / ChatGPT) & Dùng để gợi ý cấu trúc mô-đun, rà soát cú pháp kiểm thử và định dạng LaTeX. Mọi công thức, mã nguồn và số liệu đều được nhóm kiểm chứng bằng 66 unit test, Định lý Tellegen và nghiệm giải tích. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==================== PHÂN CÔNG NHIỆM VỤ ====================
+\section*{Phân công Nhiệm vụ và Đóng góp của các Thành viên}
+Nhóm N09 gồm 5 thành viên phối hợp song song dựa trên tài liệu giao ước dữ liệu chung (\path{docs/interface_contract.md}). \textbf{Đỗ Xuân Bằng (TV1)} điều phối kiến trúc, thiết kế chuẩn dữ liệu Netlist và mô-đun tô-pô; \textbf{Bùi Tiến Dũng (TV2)} phụ trách đại số số phức và lắp ráp ma trận Complex MNA; \textbf{Tô Đức Anh (TV3)} phát triển bộ giải Complex LU tự viết, tiền xử lý Ruiz và bộ giải thưa SuperLU; \textbf{Võ Hồng Thái (TV4)} cài đặt phân tích công suất phức, kiểm định Tellegen, quét tần số và bù phản kháng; \textbf{Dương Bình Minh (TV5)} xây dựng bộ 4 mạch chuẩn, đối chứng LTspice, trực quan hóa dữ liệu và tổng hợp báo cáo. Bảng~\ref{tab:contributions} tổng hợp chi tiết nhiệm vụ và mức độ hoàn thành của từng thành viên.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân công trách nhiệm, sản phẩm kỹ thuật và minh chứng đóng góp của 5 thành viên Nhóm N09.}
+\label{tab:contributions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.4cm}p{2.0cm}p{2.3cm}p{7.1cm}c}
+\toprule
+\textbf{Họ và tên} & \textbf{Mã SV} & \textbf{Vai trò} & \textbf{Nhiệm vụ và Sản phẩm Phụ trách} & \textbf{Hoàn thành} \\
+\midrule
+\textbf{Đỗ Xuân Bằng} & \texttt{24021383} & Thành viên 1 (Tô-pô \& Điều phối) & Thiết kế khung dự án và giao ước dữ liệu (\texttt{docs/interface\_contract.md}); cài đặt \texttt{src/ac\_analyzer/topology/} (Netlist JSON parser, ma trận liên thuộc $A$, cây khung/đồng cây, bộ gác cổng lọc 4 dị biệt tô-pô BFS/Union-Find) và kiểm thử \texttt{test\_tv1\_topology.py}. & 100\% \\
+\textbf{Bùi Tiến Dũng} & \texttt{24021423} & Thành viên 2 (Đại số phức \& MNA) & Cài đặt \texttt{src/ac\_analyzer/mna/} (biến đổi Phasor, tổng trở/tổng dẫn phức $R, L, C$, hỗ cảm $M$, nguồn phụ thuộc, quy tắc đóng dấu Complex Stamping lắp ráp hệ điểm yên ngựa $M(j\omega)\mathbf{x}=\mathbf{b}$) và kiểm thử \texttt{test\_tv2\_mna.py}. & 100\% \\
+\textbf{Tô Đức Anh} & \texttt{24021375} & Thành viên 3 (Giải tích số \& Bộ giải) & Cài đặt \texttt{src/ac\_analyzer/solver/} (phân tích LU phức chọn trụ từng phần tự viết \texttt{custom\_lu.py}, tích hợp SuperLU--COLAMD \texttt{sparse\_solver.py}, tiền xử lý cân bằng Ruiz, đo $\kappa(M)$ và benchmark độ phức tạp $O(n^\alpha)$) cùng \texttt{test\_tv3\_solver.py}. & 100\% \\
+\textbf{Võ Hồng Thái} & \texttt{23020644} & Thành viên 4 (Công suất \& Tần số) & Cài đặt \texttt{src/ac\_analyzer/analysis/} (tính công suất phức $S=P+jQ$, cổng kiểm chứng Định lý Tellegen phức, quét tần số AC Sweep, phân tích cộng hưởng và thiết kế tụ bù phản kháng) cùng \texttt{pipeline.py}, \texttt{main.py}, \texttt{test\_tv4\_analysis.py}. & 100\% \\
+\textbf{Dương Bình Minh} & \texttt{21020778} & Thành viên 5 (Kiểm định \& Trực quan) & Xây dựng 4 mạch chuẩn (\texttt{benchmarks/}), cài đặt \texttt{src/ac\_analyzer/visualization/} (vẽ biểu đồ Bode, giản đồ Phasor, dạng sóng $u(t)$, heatmap lưới $50\text{ Hz}$, xuất SPICE \texttt{.cir} đối chứng LTspice), \texttt{test\_tv5\_visualization.py} và biên tập báo cáo. & 100\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==================== TÍNH SẴN CÓ CỦA DỮ LIỆU & MÃ NGUỒN ====================
+\section*{Tính sẵn có của Dữ liệu và Mã nguồn (Data Availability)}
+Toàn bộ mã nguồn Python, 4 mạch kiểm thử chuẩn (\texttt{benchmarks/}), kịch bản tái lập thí nghiệm (\texttt{scripts/run\_load\_imbalance\_experiment.py}, \texttt{notebooks/reproduce\_report.ipynb}) và 66 kiểm thử tự động được lưu trữ công khai tại: \url{https://github.com/dxbang1383/2626I_INT3102_1-N09}.
 
 \end{document}

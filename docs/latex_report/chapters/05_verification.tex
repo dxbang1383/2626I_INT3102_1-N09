@@ -1,24 +1,90 @@
-\chapter{Kiểm định Thực nghiệm, Đối chứng LTspice và Trực quan hóa (TV5)}
+\chapter{Kiểm định Thực nghiệm, Đối chứng và Đánh giá Tổng hợp (TV5)}
 
 \section{Bộ 4 Mạch Kiểm thử Chuẩn}
-Hệ thống được nghiệm thu toàn diện trên 4 bài toán đại diện:
+Hệ thống được nghiệm thu toàn diện trên 4 bài toán đại diện với độ phức tạp tăng dần:
 \begin{enumerate}
-    \item \texttt{01\_rlc\_4node.json}: Mạch RLC hỗn hợp $50\text{ Hz}$ ($220\text{ V}_{\text{rms}}$) kiểm chứng giải tay tuyệt đối 4 ẩn phức.
+    \item \texttt{01\_rlc\_4node.json}: Mạch RLC hỗn hợp $50\text{ Hz}$ ($220\text{ V}_{\text{rms}}$) kiểm chứng giải tay tuyệt đối 4 ẩn phức ($\kappa(M) = 18.76$, sai số Tellegen $5.08 \times 10^{-13}\text{ VA}$).
     \item \texttt{02\_maxwell\_bridge.json}: Cầu đo xoay chiều Maxwell--Wien $1000\text{ Hz}$ kiểm chứng độ nhạy pha và tính cân bằng độc lập tần số ($|\Delta\dot{V}_{AB}| < 10^{-12}\text{ V}$).
-    \item \texttt{03\_rlc\_ladder\_filter.json}: Mạng thang lọc thông thấp 15 nút bậc 12 với 6 đỉnh cộng hưởng và độ dốc dải chắn $-240\text{ dB/decade}$.
+    \item \texttt{03\_rlc\_ladder\_filter.json}: Mạng thang lọc thông thấp 15 nút bậc 12 với 6 đỉnh cộng hưởng và độ dốc dải chắn $-240\text{ dB/decade}$ ($\kappa(M) = 2306$).
     \item \texttt{04\_grid\_50hz\_distribution.json}: Lưới điện phân phối hạ thế $50\text{ Hz}$ khép vòng 6 thanh cái phát hiện điểm sụt áp vượt ngưỡng $10\%$ tại \texttt{BUS3} ($\Delta U = 10.30\%$).
 \end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{demo_bode_ladder.png}
+    \caption{Biểu đồ Bode biên độ, pha mở gói và số điều kiện $\log_{10}\kappa(M)$ của mạng lọc 15 nút.}
+    \label{fig:bode_ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{demo_grid_heatmap.png}
+    \caption{Bản đồ phân bố biên độ điện áp trên lưới phân phối hạ thế $50\text{ Hz}$ khép vòng 6 thanh cái.}
+    \label{fig:grid_heatmap}
+\end{figure}
+
+\section{Thí nghiệm Trả lời Câu hỏi Nghiên cứu N09: Phụ tải Đều vs. Phụ tải Lệch}
+Để trả lời trực tiếp câu hỏi nghiên cứu \emph{``Việc phân bố phụ tải không đồng đều giữa các nhánh có ảnh hưởng như thế nào đến sự cân bằng điện áp và dòng điện?''}, nhóm giữ nguyên tổng điện dẫn tải $G_{\text{tổng}}$ và tổng độ cảm nghịch đảo $\sum 1/L_k$ của 4 cụm phụ tải (\texttt{BUS2}--\texttt{BUS5}) trên lưới $50\text{ Hz}$ và khảo sát 3 kịch bản (tái lập bằng \texttt{scripts/run\_load\_imbalance\_experiment.py}):
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh 3 kịch bản phân bố phụ tải trên lưới phân phối $50\text{ Hz}$ 6 thanh cái.}
+\label{tab:load_imbalance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Kịch bản} & \textbf{Nút yếu} & $|V_{\min}|$ (V) & $\Delta U_{\max}$ & $I_{R_{L23}}$ (A) & $P_{\text{loss}, L23}$ (W) & $\sum P_{\text{loss}}$ (W) & \textbf{Tellegen (VA)} \\
+\midrule
+1. Phụ tải đều (25\%/nút) & \texttt{BUS3} & 198.42 & 9.81\% & 9.58 & 34.85 & 577.97 & $4.01\times 10^{-11}$ \\
+2. Lệch vừa (Chuẩn lưới) & \texttt{BUS3} & 197.33 & 10.30\% & 11.40 & 49.38 & 604.49 & $6.92\times 10^{-11}$ \\
+3. Dồn cực đoan \texttt{BUS3} (65\%) & \texttt{BUS3} & 193.86 & 11.88\% & 17.44 & 115.56 & 699.50 & $8.36\times 10^{-11}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{load_imbalance_comparison.png}
+    \caption{So sánh hồ sơ điện áp 6 thanh cái và tổn thất đường dây giữa 3 kịch bản phân bố phụ tải.}
+    \label{fig:load_imbalance}
+\end{figure}
+
+\textbf{Nhận xét:} Dù tổng phụ tải toàn mạng không đổi, khi dồn $65\%$ phụ tải về \texttt{BUS3}, sụt áp tại \texttt{BUS3} vượt sâu ngưỡng $10\%$ (lên $11.88\%$), dòng trên nhánh \texttt{R\_L23} tăng $+82.0\%$, kéo theo tổn thất nhiệt trên nhánh này tăng gấp $3.32$ lần ($+231.6\%$) và tổng tổn thất đường dây toàn lưới tăng $+21.0\%$. Khi lắp tụ bù phản kháng $C_{\text{bù}} = 108.32\,\mu\text{F}$ tại \texttt{BUS3}, hệ số công suất tăng từ $0.6803$ lên $0.9500$, nâng điện áp \texttt{BUS3} thêm $+3.13\text{ V}$ và giảm $37.54\%$ tổn thất trên nhánh \texttt{R\_L23}.
 
 \section{Kiểm định Chéo với Chuẩn Công nghiệp LTspice}
 Mô-đun \texttt{comparator} tự động kết xuất tệp SPICE netlist \texttt{.cir} và đọc dữ liệu AC từ LTspice để đánh giá sai số tương đối biên độ $e_{\text{mag}}(f)$ cùng khoảng cách góc ngắn nhất $\Delta\varphi(f) \in (-180^\circ, 180^\circ]$, đạt độ trùng khớp sai số biên độ $< 0.01\%$ và sai số pha $< 0.05^\circ$.
 
-% Khung chèn hình ảnh minh họa từ thư mục figures/ khi biên dịch PDF:
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{demo_bode_ladder.png}
-%     \caption{Biểu đồ Bode biên độ, pha mở gói và số điều kiện $\log_{10}\kappa(M)$ của mạng lọc 15 nút.}
-%     \label{fig:bode_ladder}
-% \end{figure}
+\section{Hạn chế của Mô hình và Giới hạn Phương pháp}
+\begin{itemize}
+    \item \textbf{Giới hạn thuật toán giải số:} Trên hệ Complex MNA, ma trận $M(j\omega)$ đối xứng phức ($M^T = M$) nhưng không Hermitian ($M^H \neq M$) và chứa khối $0$ trên đường chéo ứng với nguồn áp lý tưởng; do đó phân tích Cholesky chuẩn thất bại và lặp Jacobi/Gauss--Seidel phân kỳ. Tại vùng cận cộng hưởng ít tổn hao hoặc $\omega \to 0$, số điều kiện $\kappa(M(j\omega))$ tăng vọt, cần tiền xử lý cân bằng tỷ lệ Ruiz và lưu ý rằng phần dư nhỏ không đồng nghĩa với sai số nghiệm nhỏ.
+    \item \textbf{Giới hạn mô hình vật lý:} Mô hình hiện tại xét chế độ xác lập điều hòa tuyến tính (LTI); chưa xét các linh kiện phi tuyến mạnh (diode, MOSFET, tải công suất không đổi cần giải bằng Newton--Raphson) hoặc quá trình quá độ theo thời gian (hệ DAE).
+\end{itemize}
+
+\section{Khai báo Công cụ AI và Thư viện Sử dụng}
+\begin{itemize}
+    \item \textbf{Phần nhóm tự triển khai:} Bộ phân tích Netlist JSON, dựng ma trận liên thuộc $A$, kiểm định 3 dị biệt tô-pô (BFS/Union-Find), đóng dấu Complex MNA, bộ giải \texttt{custom\_lu} (phân tích LU phức chọn trụ từng phần), tiền xử lý Ruiz, kiểm định Định lý Tellegen phức, quét tần số AC Sweep và tính tụ bù phản kháng.
+    \item \textbf{Thư viện đối chiếu và trực quan hóa:} \texttt{NumPy} (mảng và nghiệm tham chiếu \texttt{np.linalg.solve}), \texttt{SciPy} (\texttt{splu} ma trận thưa CSC/COLAMD cho quy mô lớn), \texttt{Matplotlib} \& \texttt{NetworkX} (vẽ biểu đồ Bode, Phasor và bản đồ sụt áp), \texttt{Pytest} (66 kiểm thử tự động).
+    \item \textbf{Công cụ AI hỗ trợ:} Nhóm sử dụng trợ lý AI (Antigravity / ChatGPT) để tra cứu ý tưởng kiến trúc phần mềm, gợi ý cấu trúc kiểm thử và rà soát trình bày LaTeX. Toàn bộ công thức toán học, mã nguồn thuật toán và kết quả thực nghiệm đều được nhóm trực tiếp kiểm chứng qua 66 unit test, định lý Tellegen ($< 10^{-10}\text{ VA}$) và đối chứng nghiệm giải tích.
+\end{itemize}
+
+\section{Minh chứng Đóng góp Cá nhân}
+\begin{table}[htbp]
+\centering
+\caption{Bảng phân công và minh chứng đóng góp của 5 thành viên Nhóm N09.}
+\label{tab:contributions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllc}
+\toprule
+\textbf{Vai trò} & \textbf{Họ và tên -- MSV} & \textbf{Mô-đun phụ trách} & \textbf{Sản phẩm hoàn thành} & \textbf{Đánh giá} \\
+\midrule
+TV1 & {[Điền Họ tên -- MSV]} & \texttt{topology/}, Điều phối & Netlist Parser, Ma trận $A$, Lọc 3 dị biệt, Chương 1 & 100\% \\
+TV2 & {[Điền Họ tên -- MSV]} & \texttt{mna/} & Phasor, $Z/Y$ phức, Complex Stamping, Chương 2 & 100\% \\
+TV3 & {[Điền Họ tên -- MSV]} & \texttt{solver/} & Custom Complex LU, Sparse LU, Ruiz, $\kappa(M)$, Chương 3 & 100\% \\
+TV4 & {[Điền Họ tên -- MSV]} & \texttt{analysis/} & Công suất phức, Tellegen, AC Sweep, Bù $Q$, Chương 4 & 100\% \\
+TV5 & {[Điền Họ tên -- MSV]} & \texttt{visualization/}, Báo cáo & 4 mạch chuẩn, Bode/Heatmap, LTspice, Chương 5 & 100\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Kết luận}
-Công trình đã xây dựng hoàn chỉnh một đường ống phần mềm tính toán khoa học khép kín kết nối chặt chẽ Lý thuyết Đồ thị Đại số, Giải tích Số trên Trường Số phức và Lý thuyết Mạch điện Xoay chiều, được bảo chứng bởi bộ kiểm thử tự động CI/CD đa phiên bản Python.
+Công trình đã xây dựng hoàn chỉnh một đường ống phần mềm tính toán khoa học khép kín kết nối chặt chẽ Lý thuyết Đồ thị Đại số, Giải tích Số trên Trường Số phức và Lý thuyết Mạch điện Xoay chiều, trả lời định lượng câu hỏi nghiên cứu về ảnh hưởng của phân bố phụ tải không đồng đều và được bảo chứng bởi 66 kiểm thử tự động cùng Định lý Tellegen phức.

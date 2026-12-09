@@ -1,0 +1,68 @@
+[
+  {
+    "key": "balanced",
+    "label": "Kịch bản 1: Phụ tải đều (25% / nút)",
+    "bus_voltages_v": {
+      "BUS0": 219.99999999999986,
+      "BUS1": 210.66496034082724,
+      "BUS2": 203.1156451387234,
+      "BUS3": 198.4152419563132,
+      "BUS4": 203.66080086155537,
+      "BUS5": 198.8220341343493
+    },
+    "min_voltage_bus": "BUS3",
+    "min_voltage_v": 198.4152419563132,
+    "max_voltage_drop_pct": 9.811253656221275,
+    "max_line_branch": "R_L01",
+    "max_line_current_a": 41.635923779206585,
+    "branch_R_L23_current_a": 9.57642729475401,
+    "branch_R_L23_loss_w": 34.84902469804965,
+    "total_line_loss_w": 577.9664646948136,
+    "condition_number": 92.19890381391835,
+    "tellegen_abs_error_va": 4.007018050823029e-11
+  },
+  {
+    "key": "moderate_skew",
+    "label": "Kịch bản 2: Lệch vừa (Chuẩn lưới 50 Hz)",
+    "bus_voltages_v": {
+      "BUS0": 219.99999999999997,
+      "BUS1": 210.70637865432224,
+      "BUS2": 202.91320704379652,
+      "BUS3": 197.33454133837935,
+      "BUS4": 203.97290972759131,
+      "BUS5": 198.36805956526462
+    },
+    "min_voltage_bus": "BUS3",
+    "min_voltage_v": 197.33454133837935,
+    "max_voltage_drop_pct": 10.302481209827567,
+    "max_line_branch": "R_L01",
+    "max_line_current_a": 41.450696034182265,
+    "branch_R_L23_current_a": 11.39999827768251,
+    "branch_R_L23_loss_w": 49.384785077842395,
+    "total_line_loss_w": 604.4937574686579,
+    "condition_number": 91.96002954765656,
+    "tellegen_abs_error_va": 6.918327484423704e-11
+  },
+  {
+    "key": "severe_skew",
+    "label": "Kịch bản 3: Dồn cực đoan về BUS3 (65%)",
+    "bus_voltages_v": {
+      "BUS0": 219.99999999999994,
+      "BUS1": 210.86399436328935,
+      "BUS2": 202.42188577394435,
+      "BUS3": 193.86413890244398,
+      "BUS4": 204.92024516139801,
+      "BUS5": 198.92879241616853
+    },
+    "min_voltage_bus": "BUS3",
+    "min_voltage_v": 193.86413890244398,
+    "max_voltage_drop_pct": 11.879936862525463,
+    "max_line_branch": "R_L01",
+    "max_line_current_a": 40.74741591755422,
+    "branch_R_L23_current_a": 17.438555586236205,
+    "branch_R_L23_loss_w": 115.559223955015,
+    "total_line_loss_w": 699.5007647759758,
+    "condition_number": 91.51493826932811,
+    "tellegen_abs_error_va": 8.357683835018424e-11
+  }
+]
