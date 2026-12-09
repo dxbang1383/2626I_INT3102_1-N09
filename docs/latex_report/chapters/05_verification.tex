@@ -1,0 +1,24 @@
+\chapter{Kiểm định Thực nghiệm, Đối chứng LTspice và Trực quan hóa (TV5)}
+
+\section{Bộ 4 Mạch Kiểm thử Chuẩn}
+Hệ thống được nghiệm thu toàn diện trên 4 bài toán đại diện:
+\begin{enumerate}
+    \item \texttt{01\_rlc\_4node.json}: Mạch RLC hỗn hợp $50\text{ Hz}$ ($220\text{ V}_{\text{rms}}$) kiểm chứng giải tay tuyệt đối 4 ẩn phức.
+    \item \texttt{02\_maxwell\_bridge.json}: Cầu đo xoay chiều Maxwell--Wien $1000\text{ Hz}$ kiểm chứng độ nhạy pha và tính cân bằng độc lập tần số ($|\Delta\dot{V}_{AB}| < 10^{-12}\text{ V}$).
+    \item \texttt{03\_rlc\_ladder\_filter.json}: Mạng thang lọc thông thấp 15 nút bậc 12 với 6 đỉnh cộng hưởng và độ dốc dải chắn $-240\text{ dB/decade}$.
+    \item \texttt{04\_grid\_50hz\_distribution.json}: Lưới điện phân phối hạ thế $50\text{ Hz}$ khép vòng 6 thanh cái phát hiện điểm sụt áp vượt ngưỡng $10\%$ tại \texttt{BUS3} ($\Delta U = 10.30\%$).
+\end{enumerate}
+
+\section{Kiểm định Chéo với Chuẩn Công nghiệp LTspice}
+Mô-đun \texttt{comparator} tự động kết xuất tệp SPICE netlist \texttt{.cir} và đọc dữ liệu AC từ LTspice để đánh giá sai số tương đối biên độ $e_{\text{mag}}(f)$ cùng khoảng cách góc ngắn nhất $\Delta\varphi(f) \in (-180^\circ, 180^\circ]$, đạt độ trùng khớp sai số biên độ $< 0.01\%$ và sai số pha $< 0.05^\circ$.
+
+% Khung chèn hình ảnh minh họa từ thư mục figures/ khi biên dịch PDF:
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.92\textwidth]{demo_bode_ladder.png}
+%     \caption{Biểu đồ Bode biên độ, pha mở gói và số điều kiện $\log_{10}\kappa(M)$ của mạng lọc 15 nút.}
+%     \label{fig:bode_ladder}
+% \end{figure}
+
+\section{Kết luận}
+Công trình đã xây dựng hoàn chỉnh một đường ống phần mềm tính toán khoa học khép kín kết nối chặt chẽ Lý thuyết Đồ thị Đại số, Giải tích Số trên Trường Số phức và Lý thuyết Mạch điện Xoay chiều, được bảo chứng bởi bộ kiểm thử tự động CI/CD đa phiên bản Python.

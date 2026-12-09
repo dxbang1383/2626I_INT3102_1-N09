@@ -1,0 +1,73 @@
+{
+  "name": "02_maxwell_bridge",
+  "description": "Mạch cầu xoay chiều Maxwell-Wien nhạy pha kiểm tra độ chính xác biên độ và góc pha tại 1000 Hz",
+  "default_frequency_hz": 1000.0,
+  "reference_node": "GND",
+  "components": [
+    {
+      "id": "V1",
+      "type": "VAC",
+      "n_pos": "N1",
+      "n_neg": "GND",
+      "magnitude": 10.0,
+      "phase_deg": 0.0
+    },
+    {
+      "id": "Rx",
+      "type": "R",
+      "n_pos": "N1",
+      "n_neg": "N_mid",
+      "value": 100.0
+    },
+    {
+      "id": "Lx",
+      "type": "L",
+      "n_pos": "N_mid",
+      "n_neg": "N_A",
+      "value": 0.05
+    },
+    {
+      "id": "R2",
+      "type": "R",
+      "n_pos": "N_A",
+      "n_neg": "GND",
+      "value": 200.0
+    },
+    {
+      "id": "R3",
+      "type": "R",
+      "n_pos": "N1",
+      "n_neg": "N_B",
+      "value": 250.0
+    },
+    {
+      "id": "R4",
+      "type": "R",
+      "n_pos": "N_B",
+      "n_neg": "GND",
+      "value": 550.0
+    },
+    {
+      "id": "C4",
+      "type": "C",
+      "n_pos": "N_B",
+      "n_neg": "GND",
+      "value": 1.05e-6
+    },
+    {
+      "id": "R_det",
+      "type": "R",
+      "n_pos": "N_A",
+      "n_neg": "N_B",
+      "value": 10000.0
+    }
+  ],
+  "sweep_config": {
+    "f_start_hz": 10.0,
+    "f_stop_hz": 100000.0,
+    "points": 400,
+    "scale": "log",
+    "input_node": "N1",
+    "output_node": "N_A"
+  }
+}

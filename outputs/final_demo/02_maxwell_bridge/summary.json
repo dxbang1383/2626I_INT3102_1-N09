@@ -1,0 +1,492 @@
+{
+  "circuit_name": "02_maxwell_bridge",
+  "source_json": "benchmarks\\02_maxwell_bridge.json",
+  "solver_mode": "sparse",
+  "use_scaling": false,
+  "topology_report": {
+    "valid": true,
+    "num_nodes": 5,
+    "num_branches": 8,
+    "incidence_rank": 4,
+    "spanning_tree_size": 4,
+    "cotree_size": 4
+  },
+  "orthogonality_report": {
+    "nullity": 4,
+    "rank": 4,
+    "orthogonality_error": 6.106226635438361e-16,
+    "tellegen_geometric_error": 3.1928619487936315e-16
+  },
+  "mna_properties": {
+    "shape": [
+      5,
+      5
+    ],
+    "nnz": 14,
+    "sparsity_ratio": 0.43999999999999995,
+    "symmetry_error": 0.0,
+    "is_complex_symmetric": true,
+    "hermitian_error": 0.013194689145077128,
+    "is_hermitian": false,
+    "has_zero_diagonal_in_D": true
+  },
+  "solution": {
+    "omega": 6283.185307179586,
+    "node_voltages": {
+      "GND": {
+        "real": 0.0,
+        "imag": 0.0,
+        "mag": 0.0,
+        "phase_deg": 0.0
+      },
+      "N1": {
+        "real": 10.0,
+        "imag": 0.0,
+        "mag": 10.0,
+        "phase_deg": 0.0
+      },
+      "N_A": {
+        "real": 3.177950176495852,
+        "imag": -3.331995045513023,
+        "mag": 4.604514991572223,
+        "phase_deg": -46.35553737289341
+      },
+      "N_B": {
+        "real": 3.009679398926378,
+        "imag": -3.411367236152582,
+        "mag": 4.549241310836034,
+        "phase_deg": -48.579644603943755
+      },
+      "N_mid": {
+        "real": 8.40934220397638,
+        "imag": 1.665203800850116,
+        "mag": 8.572627368662655,
+        "phase_deg": 11.200715984257181
+      }
+    },
+    "branch_currents": {
+      "I_V1": {
+        "real": -0.043867860364530706,
+        "imag": 0.0030065690638908307,
+        "mag": 0.04397077018313313,
+        "phase_deg": 176.07925372051614
+      }
+    },
+    "raw_solution": [
+      {
+        "real": 10.0,
+        "imag": 0.0,
+        "mag": 10.0,
+        "phase_deg": 0.0
+      },
+      {
+        "real": 3.177950176495852,
+        "imag": -3.331995045513023,
+        "mag": 4.604514991572223,
+        "phase_deg": -46.35553737289341
+      },
+      {
+        "real": 3.009679398926378,
+        "imag": -3.411367236152582,
+        "mag": 4.549241310836034,
+        "phase_deg": -48.579644603943755
+      },
+      {
+        "real": 8.40934220397638,
+        "imag": 1.665203800850116,
+        "mag": 8.572627368662655,
+        "phase_deg": 11.200715984257181
+      },
+      {
+        "real": -0.043867860364530706,
+        "imag": 0.0030065690638908307,
+        "mag": 0.04397077018313313,
+        "phase_deg": 176.07925372051614
+      }
+    ],
+    "condition_number": 162.8227166995435,
+    "relative_residual": 1.7354094370394184e-18,
+    "solve_time_ms": 0.3778999962378293
+  },
+  "power_report": {
+    "frequency_hz": 999.9999999999999,
+    "branches": [
+      {
+        "component_id": "V1",
+        "component_type": "VAC",
+        "voltage": {
+          "real": 10.0,
+          "imag": 0.0,
+          "mag": 10.0,
+          "phase_deg": 0.0
+        },
+        "current": {
+          "real": -0.043867860364530706,
+          "imag": 0.0030065690638908307,
+          "mag": 0.04397077018313313,
+          "phase_deg": 176.07925372051614
+        },
+        "complex_power": {
+          "real": -0.4386786036453071,
+          "imag": -0.030065690638908307,
+          "mag": 0.43970770183133134,
+          "phase_deg": -176.07925372051614
+        },
+        "active_power_w": -0.4386786036453071,
+        "reactive_power_var": -0.030065690638908307,
+        "apparent_power_va": 0.43970770183133134,
+        "power_factor": -0.9976595857162879
+      },
+      {
+        "component_id": "Rx",
+        "component_type": "R",
+        "voltage": {
+          "real": 1.5906577960236206,
+          "imag": -1.665203800850116,
+          "mag": 2.302845179862597,
+          "phase_deg": -46.31161144709954
+        },
+        "current": {
+          "real": 0.015906577960236205,
+          "imag": -0.01665203800850116,
+          "mag": 0.023028451798625962,
+          "phase_deg": -46.31161144709954
+        },
+        "complex_power": {
+          "real": 0.05303095922416395,
+          "imag": 0.0,
+          "mag": 0.05303095922416395,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 0.05303095922416395,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 0.05303095922416395,
+        "power_factor": 1.0
+      },
+      {
+        "component_id": "Lx",
+        "component_type": "L",
+        "voltage": {
+          "real": 5.231392027480528,
+          "imag": 4.997198846363139,
+          "mag": 7.234601499411002,
+          "phase_deg": 43.688388552900456
+        },
+        "current": {
+          "real": 0.015906577960236208,
+          "imag": -0.016652038008501166,
+          "mag": 0.023028451798625973,
+          "phase_deg": -46.311611447099544
+        },
+        "complex_power": {
+          "real": 1.3877787807814457e-17,
+          "imag": 0.16660167191145342,
+          "mag": 0.16660167191145342,
+          "phase_deg": 90.0
+        },
+        "active_power_w": 1.3877787807814457e-17,
+        "reactive_power_var": 0.16660167191145342,
+        "apparent_power_va": 0.16660167191145342,
+        "power_factor": 8.32992109178251e-17
+      },
+      {
+        "component_id": "R2",
+        "component_type": "R",
+        "voltage": {
+          "real": 3.177950176495852,
+          "imag": -3.331995045513023,
+          "mag": 4.604514991572223,
+          "phase_deg": -46.35553737289341
+        },
+        "current": {
+          "real": 0.01588975088247926,
+          "imag": -0.016659975227565117,
+          "mag": 0.023022574957861117,
+          "phase_deg": -46.35553737289341
+        },
+        "complex_power": {
+          "real": 0.10600779153806675,
+          "imag": 0.0,
+          "mag": 0.10600779153806675,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 0.10600779153806675,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 0.10600779153806675,
+        "power_factor": 1.0
+      },
+      {
+        "component_id": "R3",
+        "component_type": "R",
+        "voltage": {
+          "real": 6.990320601073622,
+          "imag": 3.411367236152582,
+          "mag": 7.778303704901833,
+          "phase_deg": 26.012976886385243
+        },
+        "current": {
+          "real": 0.027961282404294487,
+          "imag": 0.013645468944610328,
+          "mag": 0.031113214819607334,
+          "phase_deg": 26.01297688638524
+        },
+        "complex_power": {
+          "real": 0.24200803410275834,
+          "imag": 0.0,
+          "mag": 0.24200803410275834,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 0.24200803410275834,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 0.24200803410275834,
+        "power_factor": 1.0
+      },
+      {
+        "component_id": "R4",
+        "component_type": "R",
+        "voltage": {
+          "real": 3.009679398926378,
+          "imag": -3.411367236152582,
+          "mag": 4.549241310836034,
+          "phase_deg": -48.579644603943755
+        },
+        "current": {
+          "real": 0.005472144361684323,
+          "imag": -0.006202485883913786,
+          "mag": 0.008271347837883697,
+          "phase_deg": -48.579644603943755
+        },
+        "complex_power": {
+          "real": 0.03762835728039482,
+          "imag": 0.0,
+          "mag": 0.03762835728039482,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 0.03762835728039482,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 0.03762835728039482,
+        "power_factor": 1.0
+      },
+      {
+        "component_id": "C4",
+        "component_type": "C",
+        "voltage": {
+          "real": 3.009679398926378,
+          "imag": -3.411367236152582,
+          "mag": 4.549241310836034,
+          "phase_deg": -48.579644603943755
+        },
+        "current": {
+          "real": 0.022505965120367122,
+          "imag": 0.01985589204758807,
+          "mag": 0.030012912471212332,
+          "phase_deg": 41.420355396056245
+        },
+        "complex_power": {
+          "real": 0.0,
+          "imag": -0.13653598127254513,
+          "mag": 0.13653598127254513,
+          "phase_deg": -90.0
+        },
+        "active_power_w": 0.0,
+        "reactive_power_var": -0.13653598127254513,
+        "apparent_power_va": 0.13653598127254513,
+        "power_factor": 0.0
+      },
+      {
+        "component_id": "R_det",
+        "component_type": "R",
+        "voltage": {
+          "real": 0.16827077756947428,
+          "imag": 0.07937219063955903,
+          "mag": 0.18605106619086598,
+          "phase_deg": 25.252935658130205
+        },
+        "current": {
+          "real": 1.682707775694743e-05,
+          "imag": 7.937219063955903e-06,
+          "mag": 1.86051066190866e-05,
+          "phase_deg": 25.252935658130205
+        },
+        "complex_power": {
+          "real": 3.4614999230757993e-06,
+          "imag": 0.0,
+          "mag": 3.4614999230757993e-06,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 3.4614999230757993e-06,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 3.4614999230757993e-06,
+        "power_factor": 1.0
+      }
+    ],
+    "total_active_generated_w": 0.4386786036453071,
+    "total_active_consumed_w": 0.4386786036453069,
+    "total_complex_sum": {
+      "real": -1.205323648778133e-16,
+      "imag": 0.0,
+      "mag": 1.205323648778133e-16,
+      "phase_deg": 180.0
+    },
+    "tellegen_error": 1.205323648778133e-16
+  },
+  "tellegen_report": {
+    "passed": true,
+    "abs_error": 1.205323648778133e-16,
+    "rel_error": 1.0201432141456323e-16,
+    "active_balance_error": 1.6653345369377348e-16,
+    "reactive_sum_var": 0.0,
+    "total_complex_sum": {
+      "real": -1.205323648778133e-16,
+      "imag": 0.0,
+      "mag": 1.205323648778133e-16,
+      "phase_deg": 180.0
+    }
+  },
+  "sweep_result": {
+    "frequencies_hz": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        400
+      ],
+      "dtype": "float64",
+      "min": 10.0,
+      "max": 100000.0,
+      "first": 10.0,
+      "last": 100000.0
+    },
+    "omega_rad_s": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        400
+      ],
+      "dtype": "float64",
+      "min": 62.83185307179586,
+      "max": 628318.5307179586,
+      "first": 62.83185307179586,
+      "last": 628318.5307179586
+    },
+    "transfer_function": {
+      "summary_type": "ndarray_complex",
+      "shape": [
+        400
+      ],
+      "dtype": "complex128",
+      "min_mag": 0.006359965272881702,
+      "max_mag": 0.6667658283089648,
+      "first": {
+        "real": 0.6667292609472187,
+        "imag": -0.006983007755646104,
+        "mag": 0.6667658283089648,
+        "phase_deg": -0.6000670250850232
+      },
+      "last": {
+        "real": 6.060565150824614e-05,
+        "imag": -0.006359676503350346,
+        "mag": 0.006359965272881702,
+        "phase_deg": -89.45400635810523
+      }
+    },
+    "gain_db": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        400
+      ],
+      "dtype": "float64",
+      "min": -43.93090511419218,
+      "max": -3.5205333165668047,
+      "first": -3.5205333165668047,
+      "last": -43.93090511419218
+    },
+    "phase_deg_unwrapped": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        400
+      ],
+      "dtype": "float64",
+      "min": -89.45400635810523,
+      "max": -0.6000670250850232,
+      "first": -0.6000670250850232,
+      "last": -89.45400635810523
+    },
+    "condition_numbers": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        400
+      ],
+      "dtype": "float64",
+      "min": 146.62765698580662,
+      "max": 197.4620209616006,
+      "first": 170.25110217193853,
+      "last": 197.4620209616006
+    },
+    "input_node": "N1",
+    "output_node": "N_A"
+  },
+  "resonance_metrics": {
+    "filter_type": "lowpass",
+    "f_peak_hz": 10.0,
+    "omega_peak_rad_s": 62.83185307179586,
+    "peak_gain_db": -3.5205333165668047,
+    "peak_gain_linear": 0.6667658283089648,
+    "f_low_3db_hz": null,
+    "f_high_3db_hz": 952.593920852559,
+    "bandwidth_hz": 952.593920852559,
+    "q_factor": null,
+    "max_condition_number": 197.4620209616006,
+    "f_max_condition_hz": 100000.0
+  },
+  "stress_report": {
+    "frequency_hz": 1000.0,
+    "reference_voltage_v": 10.0,
+    "component_stresses": {
+      "Rx": {
+        "voltage_rms": 2.3028451798625964,
+        "current_rms": 0.023028451798625966,
+        "voltage_ratio": 0.23028451798625965
+      },
+      "Lx": {
+        "voltage_rms": 7.234601499411002,
+        "current_rms": 0.02302845179862597,
+        "voltage_ratio": 0.7234601499411002
+      },
+      "R2": {
+        "voltage_rms": 4.604514991572223,
+        "current_rms": 0.023022574957861117,
+        "voltage_ratio": 0.46045149915722233
+      },
+      "R3": {
+        "voltage_rms": 7.778303704901833,
+        "current_rms": 0.031113214819607334,
+        "voltage_ratio": 0.7778303704901833
+      },
+      "R4": {
+        "voltage_rms": 4.549241310836034,
+        "current_rms": 0.008271347837883697,
+        "voltage_ratio": 0.45492413108360336
+      },
+      "C4": {
+        "voltage_rms": 4.549241310836034,
+        "current_rms": 0.03001291247121233,
+        "voltage_ratio": 0.45492413108360336
+      },
+      "R_det": {
+        "voltage_rms": 0.18605106619086598,
+        "current_rms": 1.86051066190866e-05,
+        "voltage_ratio": 0.018605106619086598
+      }
+    },
+    "max_voltage_ratio": 0.7778303704901833,
+    "overvoltage_warnings": [],
+    "has_overvoltage_risk": false
+  },
+  "comparison": null,
+  "artifacts": {
+    "spice_netlist": "outputs\\final_demo\\02_maxwell_bridge\\02_maxwell_bridge.cir",
+    "phasor_diagram": "outputs\\final_demo\\02_maxwell_bridge\\phasor_diagram.png",
+    "waveforms": "outputs\\final_demo\\02_maxwell_bridge\\waveforms.png",
+    "bode_plot": "outputs\\final_demo\\02_maxwell_bridge\\bode_plot.png",
+    "summary_json": "outputs\\final_demo\\02_maxwell_bridge\\summary.json",
+    "report_md": "outputs\\final_demo\\02_maxwell_bridge\\report.md"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "01_rlc_4node",
+  "description": "Mạch RLC xoay chiều 4 nút tiêu chuẩn (GND, N1, N2, N3) hoạt động tại 50 Hz",
+  "default_frequency_hz": 50.0,
+  "reference_node": "GND",
+  "components": [
+    {
+      "id": "V1",
+      "type": "VAC",
+      "n_pos": "N1",
+      "n_neg": "GND",
+      "magnitude": 220.0,
+      "phase_deg": 0.0
+    },
+    {
+      "id": "R1",
+      "type": "R",
+      "n_pos": "N1",
+      "n_neg": "N2",
+      "value": 10.0
+    },
+    {
+      "id": "L1",
+      "type": "L",
+      "n_pos": "N2",
+      "n_neg": "N3",
+      "value": 0.05
+    },
+    {
+      "id": "C1",
+      "type": "C",
+      "n_pos": "N2",
+      "n_neg": "GND",
+      "value": 100e-6
+    },
+    {
+      "id": "R2",
+      "type": "R",
+      "n_pos": "N3",
+      "n_neg": "GND",
+      "value": 50.0
+    }
+  ],
+  "sweep_config": {
+    "f_start_hz": 1.0,
+    "f_stop_hz": 10000.0,
+    "points": 500,
+    "scale": "log",
+    "input_node": "N1",
+    "output_node": "N3"
+  }
+}

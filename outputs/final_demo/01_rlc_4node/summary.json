@@ -1,0 +1,387 @@
+{
+  "circuit_name": "01_rlc_4node",
+  "source_json": "benchmarks\\01_rlc_4node.json",
+  "solver_mode": "sparse",
+  "use_scaling": false,
+  "topology_report": {
+    "valid": true,
+    "num_nodes": 4,
+    "num_branches": 5,
+    "incidence_rank": 3,
+    "spanning_tree_size": 3,
+    "cotree_size": 2
+  },
+  "orthogonality_report": {
+    "nullity": 2,
+    "rank": 3,
+    "orthogonality_error": 1.3877787807814457e-16,
+    "tellegen_geometric_error": 1.9138213206329496e-16
+  },
+  "mna_properties": {
+    "shape": [
+      4,
+      4
+    ],
+    "nnz": 9,
+    "sparsity_ratio": 0.4375,
+    "symmetry_error": 0.0,
+    "is_complex_symmetric": true,
+    "hermitian_error": 0.25464790894703254,
+    "is_hermitian": false,
+    "has_zero_diagonal_in_D": true
+  },
+  "solution": {
+    "omega": 314.1592653589793,
+    "node_voltages": {
+      "GND": {
+        "real": 0.0,
+        "imag": 0.0,
+        "mag": 0.0,
+        "phase_deg": 0.0
+      },
+      "N1": {
+        "real": 220.0,
+        "imag": 0.0,
+        "mag": 220.0,
+        "phase_deg": 0.0
+      },
+      "N2": {
+        "real": 177.72047137610548,
+        "imag": -38.63604306800754,
+        "mag": 181.8716849047648,
+        "phase_deg": -12.265130206847957
+      },
+      "N3": {
+        "real": 150.70828858635684,
+        "imag": -85.98244829380646,
+        "mag": 173.510719159439,
+        "phase_deg": -29.70572469735983
+      }
+    },
+    "branch_currents": {
+      "I_V1": {
+        "real": -4.227952862389451,
+        "imag": -3.863604306800754,
+        "mag": 5.727392394983644,
+        "phase_deg": -137.57818643143858
+      }
+    },
+    "raw_solution": [
+      {
+        "real": 220.0,
+        "imag": 0.0,
+        "mag": 220.0,
+        "phase_deg": 0.0
+      },
+      {
+        "real": 177.72047137610548,
+        "imag": -38.63604306800754,
+        "mag": 181.8716849047648,
+        "phase_deg": -12.265130206847957
+      },
+      {
+        "real": 150.70828858635684,
+        "imag": -85.98244829380646,
+        "mag": 173.510719159439,
+        "phase_deg": -29.70572469735983
+      },
+      {
+        "real": -4.227952862389451,
+        "imag": -3.863604306800754,
+        "mag": 5.727392394983644,
+        "phase_deg": -137.57818643143858
+      }
+    ],
+    "condition_number": 18.759375178129275,
+    "relative_residual": 1.141885424497291e-17,
+    "solve_time_ms": 3.3155999990412965
+  },
+  "power_report": {
+    "frequency_hz": 50.0,
+    "branches": [
+      {
+        "component_id": "V1",
+        "component_type": "VAC",
+        "voltage": {
+          "real": 220.0,
+          "imag": 0.0,
+          "mag": 220.0,
+          "phase_deg": 0.0
+        },
+        "current": {
+          "real": -4.227952862389451,
+          "imag": -3.863604306800754,
+          "mag": 5.727392394983644,
+          "phase_deg": -137.57818643143858
+        },
+        "complex_power": {
+          "real": -930.1496297256791,
+          "imag": 849.9929474961659,
+          "mag": 1260.0263268964018,
+          "phase_deg": 137.57818643143858
+        },
+        "active_power_w": -930.1496297256791,
+        "reactive_power_var": 849.9929474961659,
+        "apparent_power_va": 1260.0263268964018,
+        "power_factor": -0.7381985676575115
+      },
+      {
+        "component_id": "R1",
+        "component_type": "R",
+        "voltage": {
+          "real": 42.27952862389452,
+          "imag": 38.63604306800754,
+          "mag": 57.27392394983645,
+          "phase_deg": 42.421813568561426
+        },
+        "current": {
+          "real": 4.2279528623894524,
+          "imag": 3.863604306800754,
+          "mag": 5.727392394983646,
+          "phase_deg": 42.421813568561426
+        },
+        "complex_power": {
+          "real": 328.030236461165,
+          "imag": 0.0,
+          "mag": 328.030236461165,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 328.030236461165,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 328.030236461165,
+        "power_factor": 1.0
+      },
+      {
+        "component_id": "L1",
+        "component_type": "L",
+        "voltage": {
+          "real": 27.012182789748636,
+          "imag": 47.34640522579892,
+          "mag": 54.51000006303753,
+          "phase_deg": 60.294275302640195
+        },
+        "current": {
+          "real": 3.014165771727137,
+          "imag": -1.7196489658761276,
+          "mag": 3.4702143831887793,
+          "phase_deg": -29.705724697359805
+        },
+        "complex_power": {
+          "real": 0.0,
+          "imag": 189.16138624637412,
+          "mag": 189.16138624637412,
+          "phase_deg": 90.0
+        },
+        "active_power_w": 0.0,
+        "reactive_power_var": 189.16138624637412,
+        "apparent_power_va": 189.16138624637412,
+        "power_factor": 0.0
+      },
+      {
+        "component_id": "C1",
+        "component_type": "C",
+        "voltage": {
+          "real": 177.72047137610548,
+          "imag": -38.63604306800754,
+          "mag": 181.8716849047648,
+          "phase_deg": -12.265130206847957
+        },
+        "current": {
+          "real": 1.2137870906623134,
+          "imag": 5.583253272676881,
+          "mag": 5.713667491928068,
+          "phase_deg": 77.73486979315204
+        },
+        "complex_power": {
+          "real": 0.0,
+          "imag": -1039.1543337425396,
+          "mag": 1039.1543337425396,
+          "phase_deg": -90.0
+        },
+        "active_power_w": 0.0,
+        "reactive_power_var": -1039.1543337425396,
+        "apparent_power_va": 1039.1543337425396,
+        "power_factor": 0.0
+      },
+      {
+        "component_id": "R2",
+        "component_type": "R",
+        "voltage": {
+          "real": 150.70828858635684,
+          "imag": -85.98244829380646,
+          "mag": 173.510719159439,
+          "phase_deg": -29.70572469735983
+        },
+        "current": {
+          "real": 3.014165771727137,
+          "imag": -1.7196489658761291,
+          "mag": 3.47021438318878,
+          "phase_deg": -29.705724697359823
+        },
+        "complex_power": {
+          "real": 602.1193932645144,
+          "imag": 0.0,
+          "mag": 602.1193932645144,
+          "phase_deg": 0.0
+        },
+        "active_power_w": 602.1193932645144,
+        "reactive_power_var": 0.0,
+        "apparent_power_va": 602.1193932645144,
+        "power_factor": 1.0
+      }
+    ],
+    "total_active_generated_w": 930.1496297256791,
+    "total_active_consumed_w": 930.1496297256795,
+    "total_complex_sum": {
+      "real": 2.2737367544323206e-13,
+      "imag": 4.547473508864641e-13,
+      "mag": 5.084229945850415e-13,
+      "phase_deg": 63.43494882292201
+    },
+    "tellegen_error": 5.084229945850415e-13
+  },
+  "tellegen_report": {
+    "passed": true,
+    "abs_error": 5.084229945850415e-13,
+    "rel_error": 1.4872728755305294e-16,
+    "active_balance_error": 3.410605131648481e-13,
+    "reactive_sum_var": 4.547473508864641e-13,
+    "total_complex_sum": {
+      "real": 2.2737367544323206e-13,
+      "imag": 4.547473508864641e-13,
+      "mag": 5.084229945850415e-13,
+      "phase_deg": 63.43494882292201
+    }
+  },
+  "sweep_result": {
+    "frequencies_hz": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        500
+      ],
+      "dtype": "float64",
+      "min": 1.0,
+      "max": 10000.0,
+      "first": 1.0,
+      "last": 10000.0
+    },
+    "omega_rad_s": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        500
+      ],
+      "dtype": "float64",
+      "min": 6.283185307179586,
+      "max": 62831.853071795864,
+      "first": 6.283185307179586,
+      "last": 62831.853071795864
+    },
+    "transfer_function": {
+      "summary_type": "ndarray_complex",
+      "shape": [
+        500
+      ],
+      "dtype": "complex128",
+      "min_mag": 0.0002532516330970198,
+      "max_mag": 0.8333150564384763,
+      "first": {
+        "real": 0.8332693655792508,
+        "imag": -0.008726263473773843,
+        "mag": 0.8333150564384763,
+        "phase_deg": -0.599997806682097
+      },
+      "last": {
+        "real": -0.00025312335382062895,
+        "imag": -8.059616424137768e-06,
+        "mag": 0.0002532516330970198,
+        "phase_deg": -178.1762803090465
+      }
+    },
+    "gain_db": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        500
+      ],
+      "dtype": "float64",
+      "min": -71.9289549080812,
+      "max": -1.5838154243515767,
+      "first": -1.5838154243515767,
+      "last": -71.9289549080812
+    },
+    "phase_deg_unwrapped": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        500
+      ],
+      "dtype": "float64",
+      "min": -178.1762803090465,
+      "max": -0.599997806682097,
+      "first": -0.599997806682097,
+      "last": -178.1762803090465
+    },
+    "condition_numbers": {
+      "summary_type": "ndarray_float",
+      "shape": [
+        500
+      ],
+      "dtype": "float64",
+      "min": 17.74771798098016,
+      "max": 314.2249968133818,
+      "first": 106.65099333161031,
+      "last": 314.2249968133818
+    },
+    "input_node": "N1",
+    "output_node": "N3"
+  },
+  "resonance_metrics": {
+    "filter_type": "lowpass",
+    "f_peak_hz": 1.0,
+    "omega_peak_rad_s": 6.283185307179586,
+    "peak_gain_db": -1.5838154243515767,
+    "peak_gain_linear": 0.8333150564384763,
+    "f_low_3db_hz": null,
+    "f_high_3db_hz": 127.3105219949213,
+    "bandwidth_hz": 127.3105219949213,
+    "q_factor": null,
+    "max_condition_number": 314.2249968133818,
+    "f_max_condition_hz": 10000.0
+  },
+  "stress_report": {
+    "frequency_hz": 50.0,
+    "reference_voltage_v": 220.0,
+    "component_stresses": {
+      "R1": {
+        "voltage_rms": 57.27392394983645,
+        "current_rms": 5.727392394983646,
+        "voltage_ratio": 0.26033601795380207
+      },
+      "L1": {
+        "voltage_rms": 54.51000006303753,
+        "current_rms": 3.4702143831887797,
+        "voltage_ratio": 0.2477727275592615
+      },
+      "C1": {
+        "voltage_rms": 181.87168490476483,
+        "current_rms": 5.713667491928069,
+        "voltage_ratio": 0.8266894768398402
+      },
+      "R2": {
+        "voltage_rms": 173.51071915943902,
+        "current_rms": 3.47021438318878,
+        "voltage_ratio": 0.7886850870883592
+      }
+    },
+    "max_voltage_ratio": 0.8266894768398402,
+    "overvoltage_warnings": [],
+    "has_overvoltage_risk": false
+  },
+  "comparison": null,
+  "artifacts": {
+    "spice_netlist": "outputs\\final_demo\\01_rlc_4node\\01_rlc_4node.cir",
+    "phasor_diagram": "outputs\\final_demo\\01_rlc_4node\\phasor_diagram.png",
+    "waveforms": "outputs\\final_demo\\01_rlc_4node\\waveforms.png",
+    "bode_plot": "outputs\\final_demo\\01_rlc_4node\\bode_plot.png",
+    "summary_json": "outputs\\final_demo\\01_rlc_4node\\summary.json",
+    "report_md": "outputs\\final_demo\\01_rlc_4node\\report.md"
+  }
+}

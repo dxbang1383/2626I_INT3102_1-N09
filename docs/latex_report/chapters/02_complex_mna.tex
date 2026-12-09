@@ -1,0 +1,35 @@
+\chapter{Đại số Phasor và Lắp ráp Hệ Phương trình Complex MNA (TV2)}
+
+\section{Phép biến đổi Phasor sang Trường Số phức $\mathbb{C}$}
+Trong chế độ xác lập điều hòa ở tần số góc $\omega = 2\pi f > 0$, mọi tín hiệu $x(t) = \sqrt{2}|\dot{X}|\cos(\omega t + \varphi)$ được ánh xạ song ánh sang số phức hiệu dụng $\dot{X} = |\dot{X}|e^{j\varphi} \in \mathbb{C}$. Hệ phương trình vi--tích phân miền thời gian thu gọn thành các quan hệ đại số tuyến tính với tổng dẫn phức:
+\begin{equation}
+    Y_R(j\omega) = \frac{1}{R}, \qquad
+    Y_L(j\omega) = \frac{1}{j\omega L}, \qquad
+    Y_C(j\omega) = j\omega C.
+\end{equation}
+
+\section{Cấu trúc Khối Điểm Yên ngựa của Complex MNA}
+Theo Ho, Ruehli và Brennan \cite{ho1975modified}, việc bổ sung vector biến dòng nhánh mở rộng $\dot{\mathbf{I}}_B \in \mathbb{C}^{m}$ cho nguồn áp, cuộn cảm ghép hỗ cảm $M$ và nhánh cảm biến dòng tạo thành hệ tuyến tính phức kích thước $N = (n - 1) + m$:
+\begin{equation}
+    \underbrace{\begin{bmatrix}
+        G(j\omega) & B \\
+        C & D(j\omega)
+    \end{bmatrix}}_{M(j\omega)}
+    \begin{bmatrix}
+        \dot{\mathbf{V}}_n \\
+        \dot{\mathbf{I}}_B
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \dot{\mathbf{I}}_s \\
+        \dot{\mathbf{E}}_s
+    \end{bmatrix},
+    \qquad G(j\omega) = A_Y Y_b(j\omega) A_Y^T.
+\end{equation}
+Đối với cuộn dây ghép hỗ cảm $|M| \le \sqrt{L_1 L_2}$ (kể cả biến áp ghép chặt lý tưởng $k = 1$), đóng dấu theo dạng trở kháng mở rộng $\dot{V}_p - \dot{V}_q - j\omega L_1 \dot{I}_1 - j\omega M \dot{I}_2 = 0$ giúp tránh hoàn toàn hiện tượng chia cho $L_1 L_2 - M^2 = 0$.
+
+\section{Tính Đối xứng Phức so với Phi-Hermitian}
+\begin{proposition}[Đặc trưng Đại số của $M(j\omega)$ \cite{najm2010circuit}]
+Với mạng điện chứa các phần tử $R, L, C$, hỗ cảm $M$ và nguồn độc lập, ma trận $M(j\omega)$ là \textbf{đối xứng phức} ($M^T = M$) nhưng \textbf{không Hermitian} ($M^H = \overline{M}^T \neq M$) do $\overline{j\omega C} = -j\omega C$, đồng thời khối $D$ chứa các phần tử $0$ trên đường chéo ứng với nguồn áp lý tưởng.
+\end{proposition}
+Tính chất này giải thích vì sao phân tích Cholesky chuẩn và khử Gauss không hoán vị đều thất bại, đặt nền móng bắt buộc cho kỹ thuật phân tích LU phức có chọn trụ ở Chương 3.

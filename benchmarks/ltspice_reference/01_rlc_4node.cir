@@ -1,0 +1,8 @@
+* SPICE Netlist exported by ac_analyzer: 01_rlc_4node
+V1 N1 0 AC 220 0
+R1 N1 N2 10
+L1 N2 N3 0.05
+C1 N2 0 0.0001
+R2 N3 0 50
+.ac dec 125 1 10000
+.end

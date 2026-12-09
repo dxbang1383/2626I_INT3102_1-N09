@@ -1,0 +1,164 @@
+{
+  "name": "03_rlc_ladder_filter",
+  "description": "Mạng thang lọc thông thấp RLC bậc 12 (15 nút, 6 mắt lọc) có hiện tượng cộng hưởng đa đỉnh",
+  "default_frequency_hz": 1000.0,
+  "reference_node": "GND",
+  "components": [
+    {
+      "id": "V1",
+      "type": "VAC",
+      "n_pos": "N1",
+      "n_neg": "GND",
+      "magnitude": 10.0,
+      "phase_deg": 0.0
+    },
+    {
+      "id": "R_src",
+      "type": "R",
+      "n_pos": "N1",
+      "n_neg": "N2",
+      "value": 2.0
+    },
+    {
+      "id": "R1",
+      "type": "R",
+      "n_pos": "N2",
+      "n_neg": "N3",
+      "value": 1.0
+    },
+    {
+      "id": "L1",
+      "type": "L",
+      "n_pos": "N3",
+      "n_neg": "N4",
+      "value": 0.01
+    },
+    {
+      "id": "C1",
+      "type": "C",
+      "n_pos": "N4",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R2",
+      "type": "R",
+      "n_pos": "N4",
+      "n_neg": "N5",
+      "value": 1.0
+    },
+    {
+      "id": "L2",
+      "type": "L",
+      "n_pos": "N5",
+      "n_neg": "N6",
+      "value": 0.01
+    },
+    {
+      "id": "C2",
+      "type": "C",
+      "n_pos": "N6",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R3",
+      "type": "R",
+      "n_pos": "N6",
+      "n_neg": "N7",
+      "value": 1.0
+    },
+    {
+      "id": "L3",
+      "type": "L",
+      "n_pos": "N7",
+      "n_neg": "N8",
+      "value": 0.01
+    },
+    {
+      "id": "C3",
+      "type": "C",
+      "n_pos": "N8",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R4",
+      "type": "R",
+      "n_pos": "N8",
+      "n_neg": "N9",
+      "value": 1.0
+    },
+    {
+      "id": "L4",
+      "type": "L",
+      "n_pos": "N9",
+      "n_neg": "N10",
+      "value": 0.01
+    },
+    {
+      "id": "C4",
+      "type": "C",
+      "n_pos": "N10",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R5",
+      "type": "R",
+      "n_pos": "N10",
+      "n_neg": "N11",
+      "value": 1.0
+    },
+    {
+      "id": "L5",
+      "type": "L",
+      "n_pos": "N11",
+      "n_neg": "N12",
+      "value": 0.01
+    },
+    {
+      "id": "C5",
+      "type": "C",
+      "n_pos": "N12",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R6",
+      "type": "R",
+      "n_pos": "N12",
+      "n_neg": "N13",
+      "value": 1.0
+    },
+    {
+      "id": "L6",
+      "type": "L",
+      "n_pos": "N13",
+      "n_neg": "N14",
+      "value": 0.01
+    },
+    {
+      "id": "C6",
+      "type": "C",
+      "n_pos": "N14",
+      "n_neg": "GND",
+      "value": 1.0e-6
+    },
+    {
+      "id": "R_load",
+      "type": "R",
+      "n_pos": "N14",
+      "n_neg": "GND",
+      "value": 500.0
+    }
+  ],
+  "sweep_config": {
+    "f_start_hz": 100.0,
+    "f_stop_hz": 30000.0,
+    "points": 800,
+    "scale": "log",
+    "input_node": "N1",
+    "output_node": "N14"
+  }
+}

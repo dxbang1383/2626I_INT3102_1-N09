@@ -1,0 +1,24 @@
+* SPICE Netlist exported by ac_analyzer: 03_rlc_ladder_filter
+V1 N1 0 AC 10 0
+R_src N1 N2 2
+R1 N2 N3 1
+L1 N3 N4 0.01
+C1 N4 0 1e-06
+R2 N4 N5 1
+L2 N5 N6 0.01
+C2 N6 0 1e-06
+R3 N6 N7 1
+L3 N7 N8 0.01
+C3 N8 0 1e-06
+R4 N8 N9 1
+L4 N9 N10 0.01
+C4 N10 0 1e-06
+R5 N10 N11 1
+L5 N11 N12 0.01
+C5 N12 0 1e-06
+R6 N12 N13 1
+L6 N13 N14 0.01
+C6 N14 0 1e-06
+R_load N14 0 500
+.ac dec 323 100 30000
+.end
