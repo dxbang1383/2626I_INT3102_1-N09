@@ -1,0 +1,11 @@
+* SPICE Netlist exported by ac_analyzer: 02_maxwell_bridge
+V1 N1 0 AC 10 0
+Rx N1 N_mid 100
+Lx N_mid N_A 0.05
+R2 N_A 0 200
+R3 N1 N_B 250
+R4 N_B 0 550
+C4 N_B 0 1.05e-06
+R_det N_A N_B 10000
+.ac dec 100 10 100000
+.end

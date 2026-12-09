@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Sơ đồ Cây Nhiệm vụ (WBS) — Phân tích Mạng lưới Điện Xoay chiều (AC Circuit Network Analysis)</title>
+  <style>
+    :root {
+      --bg-page: #090c10;
+      --bg-panel: #10151e;
+      --bg-card: #151c28;
+      --bg-card-hover: #1b2434;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --c-group: #38bdf8;
+      --c-tv1: #22d3ee;
+      --c-tv2: #34d399;
+      --c-tv3: #a78bfa;
+      --c-tv4: #fbbf24;
+      --c-tv5: #f472b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .header-title h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-title p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 7px 14px 7px 34px;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--c-group);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--active-color, #38bdf8);
+      box-shadow: 0 0 0 1px var(--active-color, #38bdf8);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Tree Viewport */
+    .canvas-wrapper {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tree-viewport {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      overflow: hidden;
+      cursor: grab;
+      background-color: #0b0f17;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      touch-action: none;
+    }
+
+    .tree-viewport:active {
+      cursor: grabbing;
+    }
+
+    .tree-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .tree-nodes {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .node-card {
+      position: absolute;
+      width: 248px;
+      height: 64px;
+      background: #131924;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: border-color 0.18s, background-color 0.18s, opacity 0.2s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .node-card:hover {
+      background: #192130;
+      border-color: var(--node-color);
+    }
+
+    .node-card.selected {
+      background: #182232;
+      border-color: var(--node-color);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-color) 35%, transparent),
+                  0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .node-card.dimmed {
+      opacity: 0.24;
+    }
+
+    .node-card.search-match {
+      box-shadow: 0 0 0 2px #facc15, 0 0 16px rgba(250, 204, 21, 0.35);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .node-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .node-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--node-color);
+      flex-shrink: 0;
+    }
+
+    .toggle-badge {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.35;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .toggle-badge:hover {
+      background: var(--node-color);
+      color: #090c10;
+      border-color: var(--node-color);
+    }
+
+    .node-title {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Legend */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .detail-breadcrumb {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .detail-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .detail-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .detail-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-box-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .detail-box-content {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .hint-footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .tree-viewport {
+        height: 410px;
+      }
+      body {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <div class="header-bar">
+      <div class="header-title">
+        <h1>Sơ đồ Cây Nhiệm vụ Nghiên cứu (WBS) — Nhóm 5 Thành viên</h1>
+        <p>Đề tài: Mô phỏng phân bố điện áp và dòng điện trong mạng lưới điện xoay chiều (AC Circuit Network Analysis)</p>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Tìm nhanh từ khóa (LU, Bode, Netlist...)" />
+      </div>
+    </div>
+
+    <!-- Filter & View Controls -->
+    <div class="toolbar">
+      <div class="toolbar-row" id="filterRow">
+        <button class="pill-btn active" data-owner="ALL" style="--active-color: #38bdf8;">Tất cả</button>
+        <button class="pill-btn" data-owner="TV1" style="--active-color: #22d3ee;"><span class="pill-dot" style="background:#22d3ee"></span>TV1</button>
+        <button class="pill-btn" data-owner="TV2" style="--active-color: #34d399;"><span class="pill-dot" style="background:#34d399"></span>TV2</button>
+        <button class="pill-btn" data-owner="TV3" style="--active-color: #a78bfa;"><span class="pill-dot" style="background:#a78bfa"></span>TV3</button>
+        <button class="pill-btn" data-owner="TV4" style="--active-color: #fbbf24;"><span class="pill-dot" style="background:#fbbf24"></span>TV4</button>
+        <button class="pill-btn" data-owner="TV5" style="--active-color: #f472b6;"><span class="pill-dot" style="background:#f472b6"></span>TV5</button>
+        <button class="pill-btn" data-owner="Toàn nhóm" style="--active-color: #38bdf8;"><span class="pill-dot" style="background:#38bdf8"></span>Toàn nhóm</button>
+      </div>
+      <div class="toolbar-row">
+        <button class="pill-btn" id="btnExpandAll">Mở rộng toàn bộ</button>
+        <button class="pill-btn" id="btnCollapseL1">Thu gọn về cấp 1</button>
+        <div class="spacer"></div>
+        <div class="zoom-group">
+          <button class="icon-btn" id="btnZoomOut" title="Thu nhỏ">−</button>
+          <span class="zoom-label" id="zoomLabel">100%</span>
+          <button class="icon-btn" id="btnZoomIn" title="Phóng to">+</button>
+          <button class="pill-btn" id="btnFitView">Vừa khung</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Tree Canvas -->
+    <div class="canvas-wrapper">
+      <div class="tree-viewport" id="viewport">
+        <div class="tree-stage" id="stage">
+          <svg class="tree-svg" id="treeSvg"></svg>
+          <div class="tree-nodes" id="treeNodes"></div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span>Gốc / Toàn nhóm</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#22d3ee"></span>TV1 Tô-pô</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#34d399"></span>TV2 Đại số phức</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span>TV3 Giải tích số</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24"></span>TV4 Tần số & Công suất</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#f472b6"></span>TV5 Trực quan & Kiểm định</div>
+      </div>
+    </div>
+
+    <!-- Bottom Inspector Panel -->
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-header">
+        <div>
+          <div class="detail-breadcrumb" id="detailBreadcrumb">ROOT • Toàn hệ thống</div>
+          <div class="detail-title" id="detailTitle">Hệ thống Mô phỏng & Phân tích Mạng lưới Điện Xoay chiều</div>
+        </div>
+        <div class="detail-badges">
+          <span class="detail-badge" id="detailOwnerBadge"><span class="pill-dot" style="background:#38bdf8"></span>Toàn nhóm</span>
+          <span class="detail-badge" id="detailPhaseBadge">Tổng thể Dự án</span>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <div class="detail-box-label">Trọng tâm Toán học & Kỹ thuật</div>
+          <div class="detail-box-content" id="detailSummary"></div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-box-label">Sản phẩm Đầu ra (Deliverable)</div>
+          <div class="detail-box-content" id="detailDeliverable"></div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-box-label">Điểm Chuyển giao Dữ liệu</div>
+          <div class="detail-box-content" id="detailHandoff"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-footer">
+      Mẹo thao tác: Nhấp vào thẻ nhiệm vụ để xem giải phẫu chi tiết bên dưới • Nhấp vào huy hiệu số (+/−) để mở hoặc thu gọn nhánh • Kéo chuột/ngón tay để di chuyển sơ đồ.
+    </div>
+  </div>
+
+  <script>
+    const OWNER_COLORS = {
+      "Toàn nhóm": "#38bdf8",
+      "TV1": "#22d3ee",
+      "TV2": "#34d399",
+      "TV3": "#a78bfa",
+      "TV4": "#fbbf24",
+      "TV5": "#f472b6"
+    };
+
+    const TREE_DATA = {
+      id: "root",
+      code: "ROOT",
+      name: "Hệ thống Phân tích Mạng lưới Điện Xoay chiều",
+      owner: "Toàn nhóm",
+      category: "Gốc hệ thống",
+      phase: "Tổng thể 6 Tuần",
+      summary: "Xây dựng khung mô hình hóa toán học trên trường số phức và trình mô phỏng tính toán số (Complex MNA Solver) giải phân bố điện áp, dòng điện, đáp ứng tần số và công suất trong mạng lưới điện xoay chiều tuyến tính.",
+      deliverable: "Bộ tài liệu chứng minh toán học đầy đủ, mã nguồn trình mô phỏng AC Network Analyzer chạy tự động đầu cuối và báo cáo nghiên cứu khoa học chuẩn LaTeX.",
+      handoff: "Hợp nhất 5 mô-đun độc lập thành đường ống khép kín: Netlist → Complex MNA → Sparse Solver → AC Sweep & Power → Visualization.",
+      children: [
+        {
+          id: "b1",
+          code: "WBS-1",
+          name: "TV1: Kiến trúc sư Tô-pô & Điều phối",
+          owner: "TV1",
+          category: "Tô-pô",
+          phase: "Tuần 1 – Tuần 2",
+          summary: "Thiết lập nền tảng lý thuyết đồ thị đại số cho mạng điện, chuẩn hóa định dạng đầu vào Netlist/JSON và kiểm định tính hợp lệ tô-pô trước khi lập hệ phương trình.",
+          deliverable: "Bộ phân tích Netlist Parser, ma trận liên thuộc rút gọn A và mô-đun kiểm tra dị biệt tô-pô.",
+          handoff: "Chuyển đối tượng đồ thị sạch, danh sách nút đánh số liên tục và ma trận liên thuộc A sang cho TV2.",
+          children: [
+            {
+              id: "b1_1",
+              code: "1.1",
+              name: "1.1 Lý thuyết Đồ thị Đại số",
+              owner: "TV1",
+              category: "Tô-pô",
+              phase: "Lý thuyết",
+              summary: "Mô hình hóa mạng điện thành đồ thị có hướng G = (V, E), thiết lập cây khung, đồng cây và chứng minh hai định luật Kirchhoff thông qua tính trực giao của không gian hạt nhân và không gian hàng.",
+              deliverable: "Chương 1 của báo cáo lý thuyết về Tô-pô mạch điện và chứng minh Định lý Tellegen thuần túy hình học.",
+              handoff: "Cung cấp quy ước chiều dòng điện nhánh và định nghĩa ma trận A cho toàn nhóm.",
+              children: [
+                {
+                  id: "b1_1_1",
+                  code: "1.1.1",
+                  name: "1.1.1 Đồ thị G=(V,E), cây khung & đồng cây",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lý thuyết",
+                  summary: "Biểu diễn các nút mạch thành đỉnh V và các nhánh linh kiện thành cung có hướng E; phân tách cây khung (spanning tree) gồm n-1 nhánh và đồng cây (co-tree) gồm b-n+1 dây nối.",
+                  deliverable: "Hệ thống ví dụ minh họa đồ thị mạng điện và phân rã cây khung chuẩn.",
+                  handoff: "Cơ sở định nghĩa bậc tự do điện áp nút và dòng vòng cho TV1.1.2."
+                },
+                {
+                  id: "b1_1_2",
+                  code: "1.1.2",
+                  name: "1.1.2 Ma trận liên thuộc A & hạng ma trận",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lý thuyết",
+                  summary: "Xây dựng ma trận liên thuộc nút-nhánh rút gọn A ∈ ℝ^((n-1)×b) sau khi chọn nút gốc (GND) có điện thế 0; chứng minh rank(A) = n - 1 khi và chỉ khi đồ thị liên thông.",
+                  deliverable: "Định lý và chứng minh về hạng của ma trận liên thuộc rút gọn.",
+                  handoff: "Chuẩn hóa cấu trúc ma trận A để TV2 lập công thức Y_bus = A·Y_b·A^T."
+                },
+                {
+                  id: "b1_1_3",
+                  code: "1.1.3",
+                  name: "1.1.3 Chứng minh KCL/KVL không gian trực giao",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lý thuyết",
+                  summary: "Biểu diễn KCL dưới dạng A·i = 0 (vector dòng thuộc không gian hạt nhân N(A)) và KVL dưới dạng v = A^T·e (vector áp thuộc không gian hàng R(A)).",
+                  deliverable: "Chứng minh giải tích về mối quan hệ trực giao giữa phân bố áp và phân bố dòng.",
+                  handoff: "Tạo tiền đề để TV4 mở rộng Định lý Tellegen sang trường số phức."
+                }
+              ]
+            },
+            {
+              id: "b1_2",
+              code: "1.2",
+              name: "1.2 Chuẩn Dữ liệu & Netlist Parser",
+              owner: "TV1",
+              category: "Tô-pô",
+              phase: "Lập trình",
+              summary: "Thiết kế cấu trúc dữ liệu đầu vào thống nhất mô tả đầy đủ thông số phần tử R, L, C, hỗ cảm M, nguồn áp/dòng xoay chiều (biên độ, tần số, góc pha ban đầu).",
+              deliverable: "Thư viện đọc tệp JSON/Netlist kèm bộ ánh xạ tên nút bất kỳ về chỉ số nguyên liên tục 0, 1, ..., n-1.",
+              handoff: "Cung cấp cấu trúc dữ liệu CircuitGraph chuẩn hóa cho TV2 và TV5.",
+              children: [
+                {
+                  id: "b1_2_1",
+                  code: "1.2.1",
+                  name: "1.2.1 Quy ước cú pháp Netlist/JSON",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lập trình",
+                  summary: "Định nghĩa schema chuẩn cho từng loại linh kiện xoay chiều, đơn vị đo chuẩn SI (Ohm, Henry, Farad, Volt, Ampere, Độ/Radian) và tham số tần số.",
+                  deliverable: "Tài liệu đặc tả định dạng Netlist và các tệp mẫu đầu vào.",
+                  handoff: "Khóa chuẩn giao tiếp đầu vào với TV5 để soạn bộ mạch kiểm thử."
+                },
+                {
+                  id: "b1_2_2",
+                  code: "1.2.2",
+                  name: "1.2.2 Ánh xạ nút đất & đánh số nút",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lập trình",
+                  summary: "Tự động nhận diện nút tham chiếu GND (chỉ số 0) và gán chỉ số liên tục cho toàn bộ nút còn lại nhằm tối ưu kích thước ma trận hệ thống.",
+                  deliverable: "Hàm parse_netlist() trả về danh sách nút và bảng ánh xạ chỉ số.",
+                  handoff: "Truyền trực tiếp cho hàm build_mna() của TV2."
+                }
+              ]
+            },
+            {
+              id: "b1_3",
+              code: "1.3",
+              name: "1.3 Kiểm định Dị biệt Tô-pô",
+              owner: "TV1",
+              category: "Tô-pô",
+              phase: "Lập trình",
+              summary: "Xây dựng bộ lọc an toàn bằng thuật toán duyệt đồ thị (BFS/DFS) nhằm phát hiện và ngăn chặn các cấu trúc mạch làm suy biến hệ phương trình ngay từ cấp độ hình học.",
+              deliverable: "Mô-đun validate_topology() báo lỗi chi tiết vị trí phần tử gây suy biến.",
+              handoff: "Đảm bảo 100% mạch đầu vào trước khi chuyển sang TV2 đều hợp lệ về mặt tô-pô.",
+              children: [
+                {
+                  id: "b1_3_1",
+                  code: "1.3.1",
+                  name: "1.3.1 Phát hiện nút cô lập (Floating nodes)",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lập trình",
+                  summary: "Dùng BFS/DFS kiểm tra tính liên thông từ mọi nút về nút gốc GND; phát hiện các cụm nút bị tách rời hoặc chỉ nối qua tụ điện ở tần số 0 Hz.",
+                  deliverable: "Hàm kiểm tra liên thông đồ thị cảnh báo nút treo.",
+                  handoff: "Ngăn chặn lỗi chia cho 0 trong ma trận tổng dẫn nút."
+                },
+                {
+                  id: "b1_3_2",
+                  code: "1.3.2",
+                  name: "1.3.2 Phát hiện vòng kín nguồn áp lý tưởng",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lập trình",
+                  summary: "Kiểm tra đồ thị con chỉ gồm các nhánh nguồn áp lý tưởng; nếu tồn tại chu trình (vòng kín), mạch vi phạm KVL hoặc gây phụ thuộc tuyến tính hàng.",
+                  deliverable: "Thuật toán phát hiện chu trình trên tập nhánh nguồn áp.",
+                  handoff: "Loại bỏ nguyên nhân gây suy biến khối D trong ma trận MNA của TV2."
+                },
+                {
+                  id: "b1_3_3",
+                  code: "1.3.3",
+                  name: "1.3.3 Phát hiện tập cắt nguồn dòng lý tưởng",
+                  owner: "TV1",
+                  category: "Tô-pô",
+                  phase: "Lập trình",
+                  summary: "Phát hiện tình huống một nút hoặc cụm nút chỉ nối với phần còn lại của mạch thông qua các nguồn dòng lý tưởng, vi phạm KCL.",
+                  deliverable: "Thuật toán kiểm tra tập cắt (cutset) nguồn dòng.",
+                  handoff: "Hoàn thiện bộ gác cổng tô-pô trước khi lắp ráp đại số."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "b2",
+          code: "WBS-2",
+          name: "TV2: Chuyên gia Đại số Phức & MNA",
+          owner: "TV2",
+          category: "Đại số phức",
+          phase: "Tuần 1 – Tuần 3",
+          summary: "Chuyển hóa hệ phương trình vi – tích phân theo thời gian sang đại số trên trường số phức ℂ qua phép biến đổi Phasor; thiết lập quy tắc đóng dấu ma trận Complex MNA.",
+          deliverable: "Chương lý thuyết Complex MNA và mô-đun tự động lắp ráp ma trận hệ thống M(jω) cùng vector kích thích b(jω).",
+          handoff: "Chuyển hàm sinh build_mna(circuit, ω) xuất cặp (M(jω), b(jω)) sang cho bộ giải số của TV3.",
+          children: [
+            {
+              id: "b2_1",
+              code: "2.1",
+              name: "2.1 Giải tích Phasor & Tổng trở Phức",
+              owner: "TV2",
+              category: "Đại số phức",
+              phase: "Lý thuyết",
+              summary: "Thiết lập ánh xạ đẳng cấu giữa không gian tín hiệu điều hòa tần số ω và trường số phức ℂ; tổng quát hóa định luật Ohm sang miền tần số.",
+              deliverable: "Hệ thống công thức tổng trở Z(jω) và tổng dẫn Y(jω) cho toàn bộ phần tử tuyến tính.",
+              handoff: "Cung cấp cơ sở toán học cho bộ đóng dấu ma trận ở nhánh 2.2.",
+              children: [
+                {
+                  id: "b2_1_1",
+                  code: "2.1.1",
+                  name: "2.1.1 Ánh xạ thời gian → số phức qua Euler",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lý thuyết",
+                  summary: "Chứng minh tính chất tuyến tính của phép biến đổi Phasor: toán tử đạo hàm d/dt tương ứng phép nhân jω và tích phân ∫dt tương ứng phép chia jω.",
+                  deliverable: "Bản chứng minh biến đổi hệ vi-tích phân sang đại số phức.",
+                  handoff: "Giúp TV4 khôi phục chính xác sóng tức thời u(t), i(t) từ nghiệm phức."
+                },
+                {
+                  id: "b2_1_2",
+                  code: "2.1.2",
+                  name: "2.1.2 Đại số Z(jω), Y(jω) cho R, L, C & M",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lý thuyết",
+                  summary: "Xây dựng biểu thức tổng trở và tổng dẫn phức cho điện trở R, cuộn cảm jωL, tụ điện 1/(jωC) và ma trận trở kháng hai cửa của cặp cuộn dây hỗ cảm M.",
+                  deliverable: "Bảng tra cứu tổng trở/tổng dẫn phức chuẩn hóa.",
+                  handoff: "Áp dụng trực tiếp vào thuật toán tính giá trị phần tử theo ω."
+                }
+              ]
+            },
+            {
+              id: "b2_2",
+              code: "2.2",
+              name: "2.2 Quy tắc Đóng dấu (Complex Stamping)",
+              owner: "TV2",
+              category: "Đại số phức",
+              phase: "Lý thuyết & Code",
+              summary: "Xây dựng bảng quy tắc cộng dồn trực tiếp từng phần tử vào các vị trí hàng/cột tương ứng trong ma trận khối MNA mà không cần nhân ma trận tường minh.",
+              deliverable: "Bảng quy tắc Element Stamps đầy đủ cho các phần tử thụ động, nguồn độc lập và nguồn phụ thuộc.",
+              handoff: "Tối ưu tốc độ lắp ráp ma trận từ O(n³) xuống O(b) tuyến tính theo số nhánh.",
+              children: [
+                {
+                  id: "b2_2_1",
+                  code: "2.2.1",
+                  name: "2.2.1 Đóng dấu R, L, C vào khối Y_n(jω)",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lập trình",
+                  summary: "Cộng tổng dẫn Y_k(jω) vào các phần tử đường chéo (i,i), (j,j) và trừ Y_k(jω) tại các vị trí đối xứng (i,j), (j,i) của khối tổng dẫn nút.",
+                  deliverable: "Hàm stamp_passive() xử lý đồng nhất R, L, C.",
+                  handoff: "Lắp ráp khối con Y_n(jω) của hệ phương trình MNA."
+                },
+                {
+                  id: "b2_2_2",
+                  code: "2.2.2",
+                  name: "2.2.2 Đóng dấu nguồn AC & nguồn phụ thuộc",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lập trình",
+                  summary: "Mở rộng vector ẩn số thêm dòng qua nguồn áp; thiết lập quy tắc đóng dấu cho nguồn áp/dòng xoay chiều và 4 loại nguồn phụ thuộc (VCVS, VCCS, CCVS, CCCS).",
+                  deliverable: "Hàm stamp_sources() hỗ trợ mạch khuếch đại và mạch tích cực.",
+                  handoff: "Hoàn thiện các khối B, C, D và vector kích thích b(jω)."
+                },
+                {
+                  id: "b2_2_3",
+                  code: "2.2.3",
+                  name: "2.2.3 Mở rộng khối hỗ cảm (máy biến áp)",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lập trình",
+                  summary: "Mô hình hóa quan hệ điện áp cảm ứng chéo V_1 = jωL_1·I_1 + jωM·I_2 và V_2 = jωM·I_1 + jωL_2·I_2 trong khung MNA mở rộng.",
+                  deliverable: "Hàm stamp_mutual_inductance() mô phỏng máy biến áp xoay chiều.",
+                  handoff: "Cho phép nhóm mô phỏng lưới truyền tải có máy biến áp tăng/hạ áp."
+                }
+              ]
+            },
+            {
+              id: "b2_3",
+              code: "2.3",
+              name: "2.3 Mô-đun Lắp ráp MNA Phức",
+              owner: "TV2",
+              category: "Đại số phức",
+              phase: "Lập trình",
+              summary: "Đóng gói toàn bộ quy tắc đóng dấu thành mô-đun lắp ráp hoàn chỉnh; phân tích tính chất đại số đặc thù của ma trận hệ thống phức.",
+              deliverable: "Mô-đun mna_builder.py xuất ma trận phức M(jω) và vector b(jω).",
+              handoff: "Cung cấp giao diện hàm chuẩn build_mna(circuit, omega) cho TV3.",
+              children: [
+                {
+                  id: "b2_3_1",
+                  code: "2.3.1",
+                  name: "2.3.1 Đối xứng phức vs Phi-Hermitian",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lý thuyết",
+                  summary: "Chứng minh với mạch thụ động tương hỗ, M^T = M (đối xứng phức) nhưng M^H ≠ M (không phải Hermitian), do đó giá trị riêng nằm trên mặt phẳng phức.",
+                  deliverable: "Phân tích tính chất phổ và điều kiện khả nghịch của ma trận M(jω).",
+                  handoff: "Cơ sở lý thuyết để TV3 loại bỏ Cholesky chuẩn và chọn Complex LU."
+                },
+                {
+                  id: "b2_3_2",
+                  code: "2.3.2",
+                  name: "2.3.2 Cài đặt hàm build_mna(circuit, ω)",
+                  owner: "TV2",
+                  category: "Đại số phức",
+                  phase: "Lập trình",
+                  summary: "Tích hợp tất cả hàm đóng dấu, hỗ trợ xuất ma trận ở cả hai định dạng: mảng đặc (Dense ndarray) và ma trận thưa (CSR/CSC Sparse Matrix).",
+                  deliverable: "Hàm build_mna() hoàn chỉnh, tối ưu bộ nhớ.",
+                  handoff: "Đầu vào trực tiếp cho lõi giải số của TV3."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "b3",
+          code: "WBS-3",
+          name: "TV3: Chuyên gia Giải tích Số & Bộ giải",
+          owner: "TV3",
+          category: "Giải tích số",
+          phase: "Tuần 2 – Tuần 4",
+          summary: "Nghiên cứu và cài đặt các thuật toán giải hệ phương trình tuyến tính trên trường số phức M(jω)x = b(jω); khảo sát số điều kiện, tính ổn định số và độ phức tạp tính toán.",
+          deliverable: "Bộ giải hệ tuyến tính phức tối ưu (tự cài đặt + thư viện thưa) và báo cáo đánh giá tính ổn định số học.",
+          handoff: "Trả về vector nghiệm phức x(jω) = [V, J]^T, số điều kiện κ(M) và thời gian thực thi cho TV4.",
+          children: [
+            {
+              id: "b3_1",
+              code: "3.1",
+              name: "3.1 Đại số Tuyến tính Số trên ℂ",
+              owner: "TV3",
+              category: "Giải tích số",
+              phase: "Lý thuyết",
+              summary: "Phân tích cơ chế khử Gauss và phân tích nhân tử LU trên trường số phức; lý giải vai trò bắt buộc của phép chọn phần tử trụ khi khối D chứa phần tử 0.",
+              deliverable: "Chương lý thuyết về Giải thuật số cho hệ điểm yên ngựa phức.",
+              handoff: "Định hướng thiết kế thuật toán cho nhánh lập trình 3.2.",
+              children: [
+                {
+                  id: "b3_1_1",
+                  code: "3.1.1",
+                  name: "3.1.1 Khử Gauss phức có chọn trụ từng phần",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lý thuyết",
+                  summary: "Sử dụng chuẩn mô-đun số phức |m_ik| để chọn phần tử trụ lớn nhất trên cột, tránh chia cho 0 tại các hàng nguồn áp và hạn chế khuếch đại sai số làm tròn.",
+                  deliverable: "Phân tích ổn định ngược (Backward Stability) của Partial Pivoting trên ℂ.",
+                  handoff: "Áp dụng trực tiếp vào hàm giải tự viết tại 3.2.1."
+                },
+                {
+                  id: "b3_1_2",
+                  code: "3.1.2",
+                  name: "3.1.2 Đối chiếu Dense LU và Sparse LU phức",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lý thuyết",
+                  summary: "So sánh chi phí bộ nhớ O(n²) và thời gian O(n³) của LU đặc với phương pháp lưu trữ thưa CSC/CSR tận dụng mật độ phần tử khác không thấp của lưới điện.",
+                  deliverable: "Bảng phân tích lý thuyết độ phức tạp giữa hai kiến trúc lưu trữ.",
+                  handoff: "Cơ sở lựa chọn bộ giải phù hợp theo quy mô mạch của TV5."
+                },
+                {
+                  id: "b3_1_3",
+                  code: "3.1.3",
+                  name: "3.1.3 Sắp xếp nút giảm lấp đầy (COLAMD)",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lý thuyết",
+                  summary: "Khảo sát hiện tượng fill-in (phát sinh phần tử khác không mới trong quá trình khử) và chiến lược hoán vị cột/hàng Minimum Degree / COLAMD.",
+                  deliverable: "Minh họa trực quan cấu trúc thưa trước và sau khi phân tích LU.",
+                  handoff: "Tối ưu hóa tốc độ quét đa tần số cho TV4."
+                }
+              ]
+            },
+            {
+              id: "b3_2",
+              code: "3.2",
+              name: "3.2 Lõi Tính toán Số (Solver Core)",
+              owner: "TV3",
+              category: "Giải tích số",
+              phase: "Lập trình",
+              summary: "Xây dựng hai tầng bộ giải: một hàm phân tích LU phức viết tay minh họa thuật toán lõi và một bộ giải ma trận thưa công nghiệp xử lý lưới lớn.",
+              deliverable: "Mô-đun linear_solver.py hỗ trợ chuyển đổi linh hoạt giữa Custom LU và Sparse SuperLU.",
+              handoff: "Cung cấp hàm solve_system(M, b) chính xác cao cho TV4.",
+              children: [
+                {
+                  id: "b3_2_1",
+                  code: "3.2.1",
+                  name: "3.2.1 Tự cài đặt hàm LU phức nguyên bản",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lập trình",
+                  summary: "Lập trình thuần túy bằng phép toán mảng: phân tách P·M = L·U với P là ma trận hoán vị, sau đó giải thế xuôi L·y = P·b và thế ngược U·x = y.",
+                  deliverable: "Hàm custom_complex_lu_solve(M, b) chạy độc lập không phụ thuộc hộp đen.",
+                  handoff: "Dùng để đối chứng thuật toán và thuyết trình cơ chế toán học lõi."
+                },
+                {
+                  id: "b3_2_2",
+                  code: "3.2.2",
+                  name: "3.2.2 Tích hợp bộ giải thưa SciPy / MATLAB",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lập trình",
+                  summary: "Tích hợp scipy.sparse.linalg.splu (SuperLU) cho phép tái sử dụng cấu trúc phân tích ký hiệu khi quét hàng nghìn điểm tần số ω.",
+                  deliverable: "Hàm sparse_ac_solve() tốc độ cao cho lưới điện quy mô lớn.",
+                  handoff: "Tăng tốc quá trình AC Sweep của TV4 lên hàng chục lần."
+                }
+              ]
+            },
+            {
+              id: "b3_3",
+              code: "3.3",
+              name: "3.3 Độ ổn định Số & Hiệu năng",
+              owner: "TV3",
+              category: "Giải tích số",
+              phase: "Kiểm định & Tích hợp",
+              summary: "Đo lường độ nhạy nghiệm trước nhiễu làm tròn thông qua số điều kiện ma trận κ(M) và đề xuất kỹ thuật chuẩn hóa cải thiện độ chính xác.",
+              deliverable: "Báo cáo thực nghiệm số điều kiện κ(M(jω)) và biểu đồ thời gian thực thi O(n^α).",
+              handoff: "Cảnh báo các vùng tần số gần suy biến cho TV4 và TV5.",
+              children: [
+                {
+                  id: "b3_3_1",
+                  code: "3.3.1",
+                  name: "3.3.1 Đo số điều kiện κ(M) gần cộng hưởng",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Tính κ(M(jω)) = ||M||·||M⁻¹|| tại vùng lân cận tần số cộng hưởng không tổn hao (R → 0) và tần số cực thấp (ω → 0).",
+                  deliverable: "Đường cong biến thiên số điều kiện theo tần số.",
+                  handoff: "Giải thích hiện tượng khuếch đại sai số số học tại đỉnh cộng hưởng nhọn."
+                },
+                {
+                  id: "b3_3_2",
+                  code: "3.3.2",
+                  name: "3.3.2 Chuẩn hóa tỷ lệ (Matrix Scaling)",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Lập trình",
+                  summary: "Áp dụng cân bằng hàng/cột (Row/Column Equilibration) khi mạch chứa đồng thời phần tử micro-Ohm và mega-Ohm để giảm số điều kiện κ(M).",
+                  deliverable: "Tùy chọn bật/tắt Matrix Scaling trước khi giải hệ.",
+                  handoff: "Nâng cao độ chính xác nghiệm cho các mạch hỗn hợp thực tế."
+                },
+                {
+                  id: "b3_3_3",
+                  code: "3.3.3",
+                  name: "3.3.3 Đánh giá độ phức tạp O(n^α) theo quy mô",
+                  owner: "TV3",
+                  category: "Giải tích số",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Chạy thực nghiệm trên các lưới điện tổng hợp từ 10 đến 5.000 nút để ước lượng hệ số mũ thực nghiệm α của bộ giải thưa.",
+                  deliverable: "Biểu đồ log-log thời gian giải theo số nút n.",
+                  handoff: "Cung cấp minh chứng hiệu năng tính toán cho báo cáo cuối."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "b4",
+          code: "WBS-4",
+          name: "TV4: Chuyên gia Tần số, Cộng hưởng & Công suất",
+          owner: "TV4",
+          category: "Tần số & Công suất",
+          phase: "Tuần 3 – Tuần 4",
+          summary: "Khai thác nghiệm phức để phân tích dòng chảy công suất phức S = P + jQ, kiểm định bảo toàn năng lượng qua Định lý Tellegen và khảo sát đáp ứng tần số, cộng hưởng.",
+          deliverable: "Mô-đun AC Sweep & Power Analysis xuất bảng công suất, hệ số cos(φ), phổ Bode và tham số cộng hưởng.",
+          handoff: "Chuyển toàn bộ bộ dữ liệu phân tích vật lý và chỉ số kiểm định năng lượng cho TV5 trực quan hóa.",
+          children: [
+            {
+              id: "b4_1",
+              code: "4.1",
+              name: "4.1 Công suất Phức & Bảo toàn Năng lượng",
+              owner: "TV4",
+              category: "Tần số & Công suất",
+              phase: "Lý thuyết & Code",
+              summary: "Tính toán dòng điện qua từng nhánh, công suất tác dụng P, công suất phản kháng Q, công suất biểu kiến S và tự động kiểm tra cân bằng năng lượng toàn mạch.",
+              deliverable: "Mô-đun power_analysis.py và bộ kiểm định Định lý Tellegen phức.",
+              handoff: "Cung cấp thước đo tự kiểm lỗi toán học cho mọi kịch bản chạy thử.",
+              children: [
+                {
+                  id: "b4_1_1",
+                  code: "4.1.1",
+                  name: "4.1.1 Tính dòng nhánh, P, Q, S & cos(φ)",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lập trình",
+                  summary: "Khôi phục điện áp nhánh V = A^T·e, dòng nhánh I = Y_b·V + I_s và tính công suất phức S_k = V_rms · I_rms* = P_k + jQ_k trên từng linh kiện.",
+                  deliverable: "Bảng phân bố dòng điện và công suất chi tiết trên mọi nhánh.",
+                  handoff: "Dữ liệu đầu vào cho bảng tổng hợp và sơ đồ dòng chảy công suất của TV5."
+                },
+                {
+                  id: "b4_1_2",
+                  code: "4.1.2",
+                  name: "4.1.2 Kiểm định tự động Định lý Tellegen phức",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lập trình",
+                  summary: "Kiểm tra điều kiện bất biến ∑ V_k · I_k* = 0; tự động xác nhận tổng P phát bằng tổng P tiêu thụ và tổng Q toàn mạng triệt tiêu.",
+                  deliverable: "Hàm verify_tellegen() xuất sai số cân bằng năng lượng (< 10⁻¹⁰).",
+                  handoff: "Chứng thực tính đúng đắn tuyệt đối của nghiệm số trước khi xuất báo cáo."
+                },
+                {
+                  id: "b4_1_3",
+                  code: "4.1.3",
+                  name: "4.1.3 Phân tích bù công suất phản kháng",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lý thuyết & Code",
+                  summary: "Tính toán dung lượng tụ bù C_bù cần mắc song song tại tải cảm tính để nâng hệ số công suất cos(φ) lên mức tối ưu (ví dụ 0.95) và giảm sụt áp đường dây.",
+                  deliverable: "Bài toán tối ưu hóa bù công suất phản kháng trên lưới phân phối.",
+                  handoff: "Kịch bản ứng dụng thực tế nổi bật cho mạch mẫu số 4 của TV5."
+                }
+              ]
+            },
+            {
+              id: "b4_2",
+              code: "4.2",
+              name: "4.2 Quét Tần số & Hàm Truyền đạt",
+              owner: "TV4",
+              category: "Tần số & Công suất",
+              phase: "Lập trình",
+              summary: "Thiết kế vòng lặp quét tần số trên dải rộng để trích xuất hàm truyền đạt phức H(jω) = V_out(jω)/V_in(jω), biên độ dB và góc lệch pha.",
+              deliverable: "Mô-đun ac_sweep.py hỗ trợ quét tuyến tính và quét logarit (decade/octave).",
+              handoff: "Xuất chuỗi dữ liệu phổ tần số để TV5 dựng biểu đồ Bode.",
+              children: [
+                {
+                  id: "b4_2_1",
+                  code: "4.2.1",
+                  name: "4.2.1 Quét tần số tuyến tính & logarit",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lập trình",
+                  summary: "Sinh lưới tần số dày đặc theo thang log10(f) trên nhiều thập kỷ tần số (ví dụ 1 Hz đến 1 MHz) để bắt trọn biến thiên đặc tính mạch.",
+                  deliverable: "Hàm run_ac_sweep(f_start, f_stop, points, scale).",
+                  handoff: "Gọi lặp hàm giải hệ của TV3 và lưu trữ tensor nghiệm theo tần số."
+                },
+                {
+                  id: "b4_2_2",
+                  code: "4.2.2",
+                  name: "4.2.2 Trích xuất H(jω), biên độ (dB) & pha",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lập trình",
+                  summary: "Tính độ lợi biên độ 20·log10(|H(jω)|) và thực hiện mở gói pha (phase unwrapping) để đường đặc tuyến pha liên tục mượt mà không bị nhảy bước ±180°.",
+                  deliverable: "Bộ dữ liệu Bode chuẩn hóa (tần số, Gain dB, Phase deg).",
+                  handoff: "Truyền trực tiếp sang bộ vẽ đồ thị Bode của TV5."
+                }
+              ]
+            },
+            {
+              id: "b4_3",
+              code: "4.3",
+              name: "4.3 Cộng hưởng & Đặc tính Lọc",
+              owner: "TV4",
+              category: "Tần số & Công suất",
+              phase: "Lý thuyết & Code",
+              summary: "Phân tích hiện tượng triệt tiêu điện kháng tại tần số cộng hưởng; tự động trích xuất tần số đỉnh, dải thông -3dB và hệ số phẩm chất Q.",
+              deliverable: "Bộ phân tích đặc tính cộng hưởng và phân loại mạch lọc (thông thấp, thông cao, thông dải, chắn dải).",
+              handoff: "Cung cấp thông số định lượng cho kịch bản mạch lọc đa bậc.",
+              children: [
+                {
+                  id: "b4_3_1",
+                  code: "4.3.1",
+                  name: "4.3.1 Xác định ω_0, dải thông BW & hệ số Q",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lập trình",
+                  summary: "Tìm cực trị hàm truyền đạt, xác định hai tần số cắt f_1, f_2 tại mức suy giảm -3dB, từ đó tính dải thông BW = f_2 - f_1 và Q = f_0 / BW.",
+                  deliverable: "Hàm extract_resonance_metrics() tự động báo cáo thông số mạch lọc.",
+                  handoff: "Đối chiếu trực tiếp với công thức giải tích lý thuyết."
+                },
+                {
+                  id: "b4_3_2",
+                  code: "4.3.2",
+                  name: "4.3.2 Khảo sát quá áp/quá dòng cộng hưởng",
+                  owner: "TV4",
+                  category: "Tần số & Công suất",
+                  phase: "Lý thuyết & Code",
+                  summary: "Phân tích hiện tượng điện áp trên L và C vượt gấp Q lần điện áp nguồn trong cộng hưởng nối tiếp, và dòng nhánh tăng vọt trong cộng hưởng song song.",
+                  deliverable: "Báo cáo cảnh báo an toàn quá áp/quá dòng tại các nút mạng lưới.",
+                  handoff: "Làm giàu phần luận giải vật lý trong báo cáo nghiên cứu."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "b5",
+          code: "WBS-5",
+          name: "TV5: Trực quan hóa, Kiểm định & Học thuật",
+          owner: "TV5",
+          category: "Trực quan & Kiểm định",
+          phase: "Tuần 2 – Tuần 6",
+          summary: "Thiết kế bộ 4 kịch bản mạch kiểm thử chuẩn, đối chứng sai số độc lập với LTspice/MATLAB, xây dựng hệ thống đồ thị khoa học và chủ biên toàn văn báo cáo LaTeX.",
+          deliverable: "Bộ 4 Benchmark Circuits, báo cáo đối chứng sai số, hệ thống biểu đồ chất lượng cao và toàn văn báo cáo LaTeX.",
+          handoff: "Phản hồi kết quả kiểm định sai số cho toàn nhóm sửa lỗi và hoàn thiện hồ sơ bảo vệ dự án.",
+          children: [
+            {
+              id: "b5_1",
+              code: "5.1",
+              name: "5.1 Bộ Mạch Kiểm thử Chuẩn (Benchmarks)",
+              owner: "TV5",
+              category: "Trực quan & Kiểm định",
+              phase: "Kiểm định & Tích hợp",
+              summary: "Biên soạn 4 mô hình mạch xoay chiều với độ phức tạp tăng dần từ giải tay chính xác đến mạng lưới đa nút thực tế.",
+              deliverable: "Thư mục benchmarks/ gồm 4 tệp Netlist kèm lời giải tham chiếu.",
+              handoff: "Cung cấp bộ dữ liệu thử nghiệm chuẩn cho cả nhóm chạy nghiệm thu.",
+              children: [
+                {
+                  id: "b5_1_1",
+                  code: "5.1.1",
+                  name: "5.1.1 Mạch RLC 4 nút giải tay chính xác",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Lý thuyết",
+                  summary: "Thiết kế mạch hỗn hợp R-L-C có 4 nút, 2 nguồn xoay chiều lệch pha; thực hiện giải tay từng bước bằng số phức làm mốc chuẩn tuyệt đối.",
+                  deliverable: "Tài liệu lời giải giải tích chi tiết từng bước của mạch 4 nút.",
+                  handoff: "Mốc kiểm tra đầu tiên cho mô-đun MNA của TV2 và Solver của TV3."
+                },
+                {
+                  id: "b5_1_2",
+                  code: "5.1.2",
+                  name: "5.1.2 Mạch cầu xoay chiều Maxwell / Schering",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Mô phỏng cầu đo điện cảm Maxwell và cầu đo điện dung Schering ở trạng thái cân bằng lẫn lệch cân bằng để kiểm tra độ nhạy góc pha.",
+                  deliverable: "Kịch bản thử nghiệm độ nhạy pha cầu xoay chiều.",
+                  handoff: "Kiểm chứng khả năng tính chính xác các góc pha rất nhỏ."
+                },
+                {
+                  id: "b5_1_3",
+                  code: "5.1.3",
+                  name: "5.1.3 Mạch lọc đa bậc & Lưới phân phối 50 Hz",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Xây dựng mạng thang lọc RLC 15 nút có cộng hưởng đa đỉnh và mô hình lưới điện phân phối 50 Hz (hình tia và mạch vòng) khảo sát sụt áp cuối nguồn.",
+                  deliverable: "Hai kịch bản mô phỏng quy mô lớn gắn liền kỹ thuật điện – điện tử.",
+                  handoff: "Trình diễn sức mạnh của bộ giải thưa TV3 và tính bù công suất TV4."
+                }
+              ]
+            },
+            {
+              id: "b5_2",
+              code: "5.2",
+              name: "5.2 Kiểm định Chéo Độc lập",
+              owner: "TV5",
+              category: "Trực quan & Kiểm định",
+              phase: "Kiểm định & Tích hợp",
+              summary: "Dựng lại toàn bộ 4 mạch mẫu trên phần mềm mô phỏng chuẩn công nghiệp LTspice (hoặc MATLAB/Simulink) và đo lường sai số định lượng.",
+              deliverable: "Bảng đối chiếu sai số tương đối về biên độ và góc pha giữa công cụ nhóm và LTspice.",
+              handoff: "Xác nhận độ tin cậy khoa học của trình mô phỏng (< 0.01% sai số).",
+              children: [
+                {
+                  id: "b5_2_1",
+                  code: "5.2.1",
+                  name: "5.2.1 Dựng mô hình đối chứng trên LTspice",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Thiết lập sơ đồ nguyên lý, chạy lệnh .ac trên LTspice cho toàn bộ 4 mạch mẫu và xuất tệp dữ liệu kết quả tham chiếu.",
+                  deliverable: "Bộ tệp mô phỏng .asc và dữ liệu xuất chuẩn từ LTspice.",
+                  handoff: "Nguồn dữ liệu độc lập để đối chiếu tự động bằng script."
+                },
+                {
+                  id: "b5_2_2",
+                  code: "5.2.2",
+                  name: "5.2.2 Thống kê sai số tương đối biên độ & pha",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Kiểm định & Tích hợp",
+                  summary: "Tính sai số tương đối cực đại (Max Relative Error) và sai số toàn phương trung bình (RMSE) trên toàn dải tần số quét.",
+                  deliverable: "Bảng thống kê sai số đưa trực tiếp vào chương Thực nghiệm của báo cáo.",
+                  handoff: "Khẳng định độ chính xác tương đương phần mềm thương mại."
+                }
+              ]
+            },
+            {
+              id: "b5_3",
+              code: "5.3",
+              name: "5.3 Trực quan hóa & Hồ sơ Khoa học",
+              owner: "TV5",
+              category: "Trực quan & Kiểm định",
+              phase: "Tuần 5 – Tuần 6",
+              summary: "Biến các bảng số liệu phức thành hệ thống biểu đồ trực quan giàu tính thẩm mỹ khoa học; biên tập hoàn chỉnh báo cáo nghiên cứu và slide thuyết trình.",
+              deliverable: "Bộ biểu đồ xuất bản độ phân giải cao, toàn văn báo cáo LaTeX và bộ slide bảo vệ.",
+              handoff: "Hoàn tất sản phẩm học thuật cuối cùng của toàn nhóm.",
+              children: [
+                {
+                  id: "b5_3_1",
+                  code: "5.3.1",
+                  name: "5.3.1 Vẽ Bode, Fresnel, sóng u(t) & nhiệt áp",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Lập trình",
+                  summary: "Lập trình mô-đun visualizer.py vẽ biểu đồ Bode hai tầng, giản đồ vector pha Fresnel tại từng nút, dạng sóng tức thời u(t)/i(t) và bản đồ nhiệt sụt áp lưới.",
+                  deliverable: "Thư viện đồ họa khoa học tự động xuất ảnh PNG/SVG sắc nét.",
+                  handoff: "Tạo ấn tượng thị giác mạnh mẽ khi chạy demo trực tiếp."
+                },
+                {
+                  id: "b5_3_2",
+                  code: "5.3.2",
+                  name: "5.3.2 Biên tập báo cáo LaTeX & slide bảo vệ",
+                  owner: "TV5",
+                  category: "Trực quan & Kiểm định",
+                  phase: "Tuần 5 – Tuần 6",
+                  summary: "Tổng hợp các chương lý thuyết từ TV1–TV4, chuẩn hóa ký hiệu toán học, công thức ma trận, tài liệu tham khảo IEEE và thiết kế slide bảo vệ.",
+                  deliverable: "Tệp PDF báo cáo khoa học hoàn chỉnh và bộ slide trình chiếu.",
+                  handoff: "Bàn giao cho toàn nhóm duyệt và tập luyện thuyết trình."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "b6",
+          code: "WBS-6",
+          name: "Nhánh 6: Hợp nhất Toàn nhóm",
+          owner: "Toàn nhóm",
+          category: "Hợp nhất",
+          phase: "Xuyên suốt 6 Tuần",
+          summary: "Cơ chế phối hợp đồng bộ giữa 5 thành viên từ lúc khóa chuẩn giao tiếp dữ liệu ban đầu đến khi tích hợp đường ống tự động và bảo vệ trước hội đồng.",
+          deliverable: "Quy ước giao diện chung, hệ thống phần mềm chạy thông suốt từ đầu đến cuối và buổi tổng duyệt phản biện.",
+          handoff: "Nghiệm thu toàn diện và bảo vệ thành công dự án nghiên cứu.",
+          children: [
+            {
+              id: "b6_1",
+              code: "6.1",
+              name: "6.1 Khóa Giao ước Dữ liệu (Interface Contract)",
+              owner: "Toàn nhóm",
+              category: "Hợp nhất",
+              phase: "Tuần 1",
+              summary: "Thống nhất quy ước ký hiệu (j = √-1, giá trị hiệu dụng vs biên độ), cấu trúc dữ liệu truyền giữa 5 mô-đun và quy tắc quản lý mã nguồn trên Git.",
+              deliverable: "Tài liệu Interface Contract khóa chặt đầu vào/đầu ra của từng thành viên.",
+              handoff: "Giúp 5 người lập trình song song mà không xảy ra xung đột định dạng."
+            },
+            {
+              id: "b6_2",
+              code: "6.2",
+              name: "6.2 Tích hợp Đường ống End-to-End",
+              owner: "Toàn nhóm",
+              category: "Hợp nhất",
+              phase: "Tuần 3 – Tuần 4",
+              summary: "Ghép nối 5 mô-đun vào kịch bản điều khiển chính main.py: đọc Netlist → kiểm tra tô-pô → lắp ráp MNA → giải hệ phức → quét tần số & công suất → xuất biểu đồ.",
+              deliverable: "Chương trình mô phỏng hợp nhất chạy chỉ bằng một câu lệnh duy nhất.",
+              handoff: "Sẵn sàng cho giai đoạn kiểm định chéo và chạy thử nghiệm quy mô lớn."
+            },
+            {
+              id: "b6_3",
+              code: "6.3",
+              name: "6.3 Phản biện Chéo & Bảo vệ Dự án",
+              owner: "Toàn nhóm",
+              category: "Hợp nhất",
+              phase: "Tuần 6",
+              summary: "Tổ chức buổi phản biện nội bộ: mỗi thành viên đặt câu hỏi chuyên sâu vào phần toán học và thuật toán của người khác để rà soát lỗ hổng trước ngày bảo vệ.",
+              deliverable: "Bộ ngân hàng câu hỏi phản biện kèm lời giải và kịch bản demo trực tiếp.",
+              handoff: "Hoàn thành xuất sắc buổi bảo vệ đề tài nghiên cứu khoa học."
+            }
+          ]
+        }
+      ]
+    };
+
+    // State
+    let selectedOwner = "ALL";
+    let selectedId = "root";
+    let expandedIds = new Set(["root", "b1", "b2", "b3", "b4", "b5", "b6"]);
+    let searchQuery = "";
+    let zoom = 1;
+    let panX = 28;
+    let panY = 24;
+
+    const NODE_W = 248;
+    const NODE_H = 64;
+    const COL_GAP = 64;
+    const ROW_GAP = 16;
+
+    const viewportEl = document.getElementById("viewport");
+    const stageEl = document.getElementById("stage");
+    const svgEl = document.getElementById("treeSvg");
+    const nodesEl = document.getElementById("treeNodes");
+    const zoomLabelEl = document.getElementById("zoomLabel");
+
+    function findNodeById(node, id) {
+      if (node.id === id) return node;
+      if (!node.children) return null;
+      for (const child of node.children) {
+        const found = findNodeById(child, id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function countDescendants(node) {
+      if (!node.children || node.children.length === 0) return 0;
+      let count = node.children.length;
+      for (const c of node.children) count += countDescendants(c);
+      return count;
+    }
+
+    function getAncestorIds(root, targetId, path = []) {
+      if (root.id === targetId) return [...path, root.id];
+      if (!root.children) return null;
+      for (const child of root.children) {
+        const res = getAncestorIds(child, targetId, [...path, root.id]);
+        if (res) return res;
+      }
+      return null;
+    }
+
+    function subtreeMatchesOwner(node, owner) {
+      if (owner === "ALL") return true;
+      if (node.owner === owner) return true;
+      if (node.children) {
+        return node.children.some(c => subtreeMatchesOwner(c, owner));
+      }
+      return false;
+    }
+
+    function nodeMatchesSearch(node, q) {
+      if (!q) return false;
+      const hay = `${node.code} ${node.name} ${node.owner} ${node.category} ${node.summary} ${node.deliverable}`.toLowerCase();
+      return hay.includes(q);
+    }
+
+    // Compute visible tree layout (reingold-tilford style simple tidy layout)
+    function layoutTree(root) {
+      let leafIndex = 0;
+      const laidOutNodes = [];
+      const edges = [];
+
+      function traverse(node, depth) {
+        const hasChildren = node.children && node.children.length > 0;
+        const isExpanded = hasChildren && expandedIds.has(node.id);
+
+        let y;
+        if (!isExpanded) {
+          y = leafIndex * (NODE_H + ROW_GAP);
+          leafIndex++;
+        } else {
+          const childYs = [];
+          for (const child of node.children) {
+            const childPos = traverse(child, depth + 1);
+            childYs.push(childPos.y);
+            edges.push({ fromId: node.id, toId: child.id, owner: child.owner });
+          }
+          y = (childYs[0] + childYs[childYs.length - 1]) / 2;
+        }
+
+        const x = depth * (NODE_W + COL_GAP);
+        const item = { node, x, y, depth, hasChildren, isExpanded };
+        laidOutNodes.push(item);
+        return item;
+      }
+
+      traverse(root, 0);
+
+      const mapById = {};
+      let maxX = 0, maxY = 0;
+      for (const item of laidOutNodes) {
+        mapById[item.node.id] = item;
+        if (item.x + NODE_W > maxX) maxX = item.x + NODE_W;
+        if (item.y + NODE_H > maxY) maxY = item.y + NODE_H;
+      }
+
+      return { laidOutNodes, edges, mapById, width: maxX, height: maxY };
+    }
+
+    function applyTransform() {
+      stageEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      zoomLabelEl.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function fitToView() {
+      const { width, height } = layoutTree(TREE_DATA);
+      const vw = viewportEl.clientWidth;
+      const vh = viewportEl.clientHeight;
+      if (!width || !height || !vw || !vh) return;
+      const pad = 32;
+      const scaleX = (vw - pad * 2) / width;
+      const scaleY = (vh - pad * 2) / height;
+      zoom = Math.max(0.35, Math.min(1.05, Math.min(scaleX, scaleY)));
+      panX = Math.max(20, (vw - width * zoom) / 2);
+      panY = Math.max(20, (vh - height * zoom) / 2);
+      applyTransform();
+    }
+
+    function updateDetailPanel() {
+      const node = findNodeById(TREE_DATA, selectedId) || TREE_DATA;
+      const color = OWNER_COLORS[node.owner] || "#38bdf8";
+      const descCount = countDescendants(node);
+      const subText = descCount > 0 ? ` • ${descCount} tác vụ con` : " • Tác vụ lá chi tiết";
+
+      document.getElementById("detailBreadcrumb").textContent = `${node.code} • ${node.category}${subText}`;
+      document.getElementById("detailTitle").textContent = node.name;
+
+      const ownerBadge = document.getElementById("detailOwnerBadge");
+      ownerBadge.innerHTML = `<span class="pill-dot" style="background:${color}"></span>${node.owner}`;
+      ownerBadge.style.borderColor = color;
+
+      document.getElementById("detailPhaseBadge").textContent = node.phase;
+      document.getElementById("detailSummary").textContent = node.summary;
+      document.getElementById("detailDeliverable").textContent = node.deliverable;
+      document.getElementById("detailHandoff").textContent = node.handoff;
+    }
+
+    function renderTree() {
+      const { laidOutNodes, edges, mapById, width, height } = layoutTree(TREE_DATA);
+      const activePath = new Set(getAncestorIds(TREE_DATA, selectedId) || ["root"]);
+      const q = searchQuery.trim().toLowerCase();
+
+      svgEl.setAttribute("width", width + 100);
+      svgEl.setAttribute("height", height + 100);
+
+      // Draw edges
+      let svgPaths = "";
+      for (const edge of edges) {
+        const from = mapById[edge.fromId];
+        const to = mapById[edge.toId];
+        if (!from || !to) continue;
+
+        const x1 = from.x + NODE_W;
+        const y1 = from.y + NODE_H / 2;
+        const x2 = to.x;
+        const y2 = to.y + NODE_H / 2;
+        const cx = (x1 + x2) / 2;
+
+        const isHighlighted = activePath.has(edge.fromId) && activePath.has(edge.toId);
+        const isDimmed = selectedOwner !== "ALL" && !subtreeMatchesOwner(to.node, selectedOwner);
+        const strokeColor = isHighlighted
+          ? (OWNER_COLORS[edge.owner] || "#38bdf8")
+          : "rgba(148, 163, 184, 0.28)";
+        const strokeWidth = isHighlighted ? 2.4 : 1.5;
+        const opacity = isDimmed ? 0.18 : 1;
+
+        svgPaths += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" opacity="${opacity}" />`;
+      }
+      svgEl.innerHTML = svgPaths;
+
+      // Draw nodes
+      nodesEl.innerHTML = "";
+      for (const item of laidOutNodes) {
+        const { node, x, y, hasChildren, isExpanded } = item;
+        const color = OWNER_COLORS[node.owner] || "#38bdf8";
+        const isSelected = node.id === selectedId;
+        const isDimmed = selectedOwner !== "ALL" && !subtreeMatchesOwner(node, selectedOwner);
+        const isMatch = q.length > 0 && nodeMatchesSearch(node, q);
+
+        const card = document.createElement("div");
+        card.className = "node-card"
+          + (isSelected ? " selected" : "")
+          + (isDimmed ? " dimmed" : "")
+          + (isMatch ? " search-match" : "");
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+        card.style.setProperty("--node-color", color);
+
+        const badgeHtml = hasChildren
+          ? `<span class="toggle-badge" data-toggle="${node.id}" title="${isExpanded ? 'Thu gọn nhánh' : 'Mở rộng nhánh'}">${isExpanded ? '−' : '+'}${node.children.length}</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="node-top">
+            <div class="node-meta">
+              <span class="node-dot"></span>
+              <span>${node.code} • ${node.owner}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+          <div class="node-title" title="${node.name}">${node.name}</div>
+        `;
+
+        card.addEventListener("click", (e) => {
+          const toggleTarget = e.target.closest("[data-toggle]");
+          if (toggleTarget) {
+            e.stopPropagation();
+            if (expandedIds.has(node.id)) {
+              expandedIds.delete(node.id);
+            } else {
+              expandedIds.add(node.id);
+            }
+            selectedId = node.id;
+            renderTree();
+            updateDetailPanel();
+            return;
+          }
+          selectedId = node.id;
+          renderTree();
+          updateDetailPanel();
+        });
+
+        nodesEl.appendChild(card);
+      }
+
+      applyTransform();
+    }
+
+    // Filter pills
+    document.querySelectorAll("#filterRow .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedOwner = btn.dataset.owner;
+
+        if (selectedOwner !== "ALL") {
+          // Auto-expand all nodes so user sees full branch of that member
+          function expandAllNodes(n) {
+            if (n.children && n.children.length) {
+              expandedIds.add(n.id);
+              n.children.forEach(expandAllNodes);
+            }
+          }
+          expandAllNodes(TREE_DATA);
+          const ownerRoot = TREE_DATA.children.find(c => c.owner === selectedOwner);
+          if (ownerRoot) selectedId = ownerRoot.id;
+        }
+        renderTree();
+        updateDetailPanel();
+        fitToView();
+      });
+    });
+
+    // Expand / Collapse buttons
+    document.getElementById("btnExpandAll").addEventListener("click", () => {
+      function expandAll(n) {
+        if (n.children && n.children.length) {
+          expandedIds.add(n.id);
+          n.children.forEach(expandAll);
+        }
+      }
+      expandAll(TREE_DATA);
+      renderTree();
+      fitToView();
+    });
+
+    document.getElementById("btnCollapseL1").addEventListener("click", () => {
+      expandedIds = new Set(["root"]);
+      selectedId = "root";
+      renderTree();
+      updateDetailPanel();
+      fitToView();
+    });
+
+    // Zoom controls
+    document.getElementById("btnZoomIn").addEventListener("click", () => {
+      zoom = Math.min(1.6, +(zoom + 0.12).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById("btnZoomOut").addEventListener("click", () => {
+      zoom = Math.max(0.35, +(zoom - 0.12).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById("btnFitView").addEventListener("click", fitToView);
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        function expandMatchingAncestors(n) {
+          let matched = nodeMatchesSearch(n, searchQuery.trim().toLowerCase());
+          if (n.children) {
+            for (const c of n.children) {
+              if (expandMatchingAncestors(c)) {
+                expandedIds.add(n.id);
+                matched = true;
+              }
+            }
+          }
+          return matched;
+        }
+        expandMatchingAncestors(TREE_DATA);
+      }
+      renderTree();
+    });
+
+    // Pan & Wheel Zoom
+    let isPanning = false;
+    let startX = 0, startY = 0;
+
+    viewportEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".node-card")) return;
+      isPanning = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      viewportEl.setPointerCapture(e.pointerId);
+    });
+
+    viewportEl.addEventListener("pointermove", (e) => {
+      if (!isPanning) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    viewportEl.addEventListener("pointerup", (e) => {
+      if (isPanning) {
+        isPanning = false;
+        viewportEl.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    viewportEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      zoom = Math.max(0.35, Math.min(1.6, +(zoom + delta).toFixed(2)));
+      applyTransform();
+    }, { passive: false });
+
+    // Initial render
+    renderTree();
+    updateDetailPanel();
+    setTimeout(fitToView, 50);
+    window.addEventListener("resize", fitToView);
+  </script>
+</body>
+</html>

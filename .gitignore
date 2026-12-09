@@ -29,14 +29,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Generated outputs (keep directory placeholder)
-outputs/*.png
-outputs/*.svg
-outputs/*.csv
+# Generated outputs (ignore all files & subfolders, keep .gitkeep)
+outputs/*
 !outputs/.gitkeep
-
-# Legacy results directory artifacts
-results/*.png
-results/*.svg
-results/*.csv
-!results/.gitkeep
